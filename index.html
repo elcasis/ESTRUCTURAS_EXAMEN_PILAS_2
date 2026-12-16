@@ -1,0 +1,1839 @@
+Created index.html
+Ran validate HTML JS and all 48 puzzles · Exited with code 1
+Ran verify puzzle counts with Python · Exited with code 1
+Created check.py
+Ran run Python validator on index.html · Exited with code 1
+Edited index.html
+Edited check.py
+Ran re-run full Python validation on index.html
+Analyzed index.html:L1-800
+Analyzed index.html:L801-1600
+Ran count lines of index.html
+Analyzed index.html:L3700-4407
+Analyzed index.html:L3350-3700
+Ran check index.html file size in bytes
+Ran inspect character size breakdown of index.html
+Ran check section sizes of index.html
+Ran sample lines across index.html
+Ran check leading whitespace in index.html
+Ran inspect line lengths in index.html
+Ran check stripped character count of index.html
+Ran measure exact char counts per section
+Edited index.html
+Created check2.py
+Ran validate polished index.html
+Ran inspect line distribution of polished index.html
+Analyzed index.html:L1290-1806
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0b1120">
+  <title>Java Puzle · Pilas y Colas (Examen Universitario)</title>
+  <style>
+    /* Tema oscuro descansado (IDE nocturno) y escalas tipográficas persistentes */
+    :root {
+      --bg: #0b1120; --card: #1e293b; --card2: #151f32; --code: #0f172a; --empty: #111b2e;
+      --bd: #334155; --bd2: #475569; --txt: #f1f5f9; --mut: #94a3b8; --dim: #64748b;
+      --blue: #38bdf8; --indigo: #818cf8; --green: #34d399; --amber: #fbbf24; --rose: #fb7185; --violet: #c4b5fd;
+      --syn-kw: #c4b5fd; --syn-type: #7dd3fc; --syn-str: #86efac; --syn-num: #fcd34d; --syn-com: #94a3b8;
+      --ui: 15px; --cs: 15px; --clh: 1.45; --spy: 11px;
+    }
+    html[data-font="sm"] { --ui: 13.5px; --cs: 13px; --clh: 1.4; --spy: 9px; }
+    html[data-font="md"] { --ui: 15px; --cs: 15px; --clh: 1.45; --spy: 11px; }
+    html[data-font="lg"] { --ui: 17px; --cs: 18px; --clh: 1.48; --spy: 13px; }
+    html[data-font="xl"] { --ui: 19px; --cs: 21px; --clh: 1.5; --spy: 15px; }
+
+    /* Base mobile-first iOS Safari: 100dvh, safe-area y cero scroll horizontal */
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100%; min-height: 100dvh; overflow-x: hidden;
+      background: var(--bg); color: var(--txt); font-size: var(--ui); line-height: 1.45;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased; touch-action: manipulation;
+    }
+    button {
+      font: inherit; color: inherit; border: none; background: none; cursor: pointer;
+      touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    }
+    code, pre, .mono { font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace; }
+    .hidden { display: none !important; }
+
+    .app { display: flex; flex-direction: column; min-height: 100dvh; width: 100%; max-width: 720px; margin: 0 auto; }
+
+    /* Cabecera fija superior con notch safe-area, vidas y botones A- A A+ A++ */
+    .hdr {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 17, 32, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.85);
+      padding: calc(env(safe-area-inset-top, 0px) + 8px) max(12px, env(safe-area-inset-right, 0px)) 8px max(12px, env(safe-area-inset-left, 0px));
+    }
+    .hdr-r1, .hdr-r2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .hdr-r1 { margin-bottom: 8px; }
+    .brand { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-ico {
+      width: 28px; height: 28px; border-radius: 8px; font-size: 14px; font-weight: 900; color: #0b1120;
+      background: linear-gradient(135deg, #38bdf8, #818cf8); display: inline-flex; align-items: center; justify-content: center;
+    }
+    .hud { display: flex; gap: 6px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--bd); font-size: 13px; font-weight: 700; white-space: nowrap;
+    }
+    .pill.streak { color: var(--amber); }
+    .pill.score { color: var(--blue); }
+
+    .lives {
+      display: inline-flex; align-items: center; gap: 3px; padding: 5px 10px; border-radius: 12px;
+      background: var(--card2); border: 1px solid var(--bd); font-size: 15px; line-height: 1;
+    }
+    .lives.empty { border-color: var(--rose); background: rgba(251, 113, 133, 0.14); }
+    .lives.shake { animation: shakeX 0.4s ease; border-color: var(--rose); }
+    .lost { opacity: 0.24; filter: grayscale(1); }
+
+    .fonts { display: inline-flex; gap: 3px; padding: 3px; border-radius: 12px; background: var(--card2); border: 1px solid var(--bd); }
+    .fbtn { min-width: 42px; height: 36px; padding: 0 8px; border-radius: 9px; font-size: 14px; font-weight: 800; color: var(--mut); }
+    .fbtn:active { transform: scale(0.94); }
+    .fbtn.active { background: var(--indigo); color: #0b1120; }
+
+    /* Barra de 3 pestañas principales debajo de la cabecera fija */
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 12px 6px; }
+    .tbtn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      min-height: 62px; padding: 8px 6px; border-radius: 14px; background: var(--card2);
+      border: 1.5px solid var(--bd); color: var(--mut); font-size: 12.5px; font-weight: 700; text-align: center; line-height: 1.2;
+    }
+    .tbtn:active { transform: scale(0.97); }
+    .tbtn.active { background: var(--card); border-color: var(--blue); color: var(--txt); box-shadow: 0 6px 18px rgba(15, 23, 42, 0.5); }
+    .tbtn.tnew.active { border-color: var(--green); }
+    .tbadge { padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; }
+    .b-base { background: rgba(56, 189, 248, 0.18); color: var(--blue); }
+    .b-new { background: linear-gradient(135deg, #10b981, #34d399); color: #052e16; }
+    .b-stat { background: rgba(196, 181, 253, 0.18); color: var(--violet); }
+
+    /* Contenido principal */
+    .main { flex: 1; padding: 6px 12px calc(env(safe-area-inset-bottom, 0px) + 28px); display: flex; flex-direction: column; gap: 11px; }
+    .diffs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .dpill {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 9px 11px;
+      border-radius: 10px; background: var(--card2); border: 1.5px solid var(--bd); font-size: 13px; font-weight: 700; color: var(--mut);
+    }
+    .dpill:active { transform: scale(0.98); }
+    .dpill.active[data-diff="facil"] { border-color: #34d399; background: rgba(52, 211, 153, 0.12); color: #a7f3d0; }
+    .dpill.active[data-diff="medio"] { border-color: #fbbf24; background: rgba(251, 191, 36, 0.12); color: #fde68a; }
+    .dpill.active[data-diff="dificil"] { border-color: #fb923c; background: rgba(251, 146, 60, 0.13); color: #fed7aa; }
+    .dpill.active[data-diff="muy_dificil"] { border-color: #fb7185; background: rgba(251, 113, 133, 0.14); color: #fecdd3; }
+
+    .deck {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px;
+      border-radius: 10px; background: var(--card2); border: 1px solid rgba(51, 65, 85, 0.7); font-size: 13px; color: var(--mut);
+    }
+    .deck-btns { display: flex; gap: 6px; }
+    .mbtn { padding: 6px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--bd); font-size: 12.5px; font-weight: 700; color: var(--txt); }
+    .mbtn:active { transform: scale(0.95); }
+
+    .card { background: var(--card); border: 1px solid var(--bd); border-radius: 18px; padding: 14px; box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45); }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .tag { padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(56, 189, 248, 0.14); color: var(--blue); }
+    .tag.trap { background: rgba(251, 113, 133, 0.16); color: #fda4af; }
+    .tag.ok { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
+    .ptitle { margin: 0 0 6px; font-size: calc(var(--ui) * 1.14); font-weight: 800; line-height: 1.3; }
+    .pdesc { margin: 0; color: #cbd5e1; font-size: var(--ui); line-height: 1.48; }
+    .pdesc code, .fb-txt code { background: rgba(15, 23, 42, 0.85); color: #7dd3fc; padding: 1px 5px; border-radius: 5px; font-size: 0.92em; }
+
+    .hints { margin-top: 11px; display: flex; flex-direction: column; gap: 7px; }
+    .hint {
+      padding: 10px 12px; border-radius: 10px; background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35); color: #fef3c7; font-size: calc(var(--ui) * 0.95); animation: fadeIn 0.22s ease;
+    }
+    .hint strong { color: var(--amber); }
+
+    /* Editor de código y huecos táctiles */
+    .editor { margin-top: 12px; background: var(--code); border: 1.5px solid var(--bd); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .ctx {
+      padding: 6px 10px; border-radius: 8px; background: rgba(30, 41, 59, 0.45); color: var(--mut);
+      font-size: var(--cs); line-height: var(--clh); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+    }
+    .slots { display: flex; flex-direction: column; gap: 7px; }
+    .slot {
+      display: flex; align-items: stretch; gap: 8px; min-height: 48px; border-radius: 10px;
+      border: 1.5px dashed #334155; background: var(--empty); overflow: hidden;
+    }
+    .slot.target { border-color: var(--blue); background: rgba(56, 189, 248, 0.08); }
+    .slot.filled { border-style: solid; border-color: var(--bd2); background: #17233a; }
+    .slot.err { border-style: solid; border-color: var(--rose); background: rgba(251, 113, 133, 0.15); animation: shakeX 0.35s ease; }
+    .slot.good { border-style: solid; border-color: var(--green); background: rgba(52, 211, 153, 0.12); }
+
+    .snum { width: 30px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: rgba(15, 23, 42, 0.6); color: var(--dim); font-size: 12px; font-weight: 800; }
+    .slot.err .snum { background: rgba(251, 113, 133, 0.25); color: #fecdd3; }
+    .slot.good .snum { background: rgba(52, 211, 153, 0.25); color: #a7f3d0; }
+    .sbody { flex: 1; min-width: 0; padding: var(--spy) 8px var(--spy) 4px; display: flex; align-items: center; text-align: left; }
+    .sph { color: var(--dim); font-size: calc(var(--ui) * 0.88); font-style: italic; }
+    .slot.target .sph { color: #7dd3fc; font-style: normal; font-weight: 600; }
+    .scode { width: 100%; font-size: var(--cs); line-height: var(--clh); white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+    .sctrl { display: flex; align-items: center; gap: 4px; padding: 4px 6px 4px 0; flex-shrink: 0; }
+    .mvbtn {
+      width: 38px; height: 38px; border-radius: 9px; background: rgba(15, 23, 42, 0.85); border: 1px solid var(--bd2);
+      color: #e2e8f0; font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .mvbtn:active:not(:disabled) { transform: scale(0.92); background: var(--indigo); color: #0b1120; }
+    .mvbtn:disabled { opacity: 0.28; cursor: default; }
+
+    /* Botones de acción */
+    .acts { margin-top: 12px; display: flex; gap: 8px; }
+    .bhint {
+      flex: 1; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 800;
+      background: rgba(251, 191, 36, 0.14); border: 1.5px solid rgba(251, 191, 36, 0.45); color: #fde68a;
+    }
+    .bhint:disabled { opacity: 0.4; }
+    .bclr { min-height: 44px; padding: 0 13px; border-radius: 10px; background: var(--card2); border: 1.5px solid var(--bd); color: #cbd5e1; font-size: 14px; font-weight: 700; }
+    .brun, .bnext {
+      width: 100%; min-height: 52px; margin-top: 8px; padding: 12px 16px; border-radius: 14px; font-weight: 900;
+      font-size: calc(var(--ui) * 1.03); display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .brun { background: linear-gradient(135deg, #10b981, #0ea5e9); color: #041320; box-shadow: 0 8px 22px rgba(14, 165, 233, 0.28); }
+    .bnext { margin-top: 12px; background: linear-gradient(135deg, #6366f1, #38bdf8); color: #fff; }
+    .brun:active, .bnext:active, .bhint:active:not(:disabled), .bclr:active { transform: scale(0.98); }
+
+    /* Banco de piezas inferior (tap-to-place) */
+    .bhdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 13.5px; font-weight: 800; color: #cbd5e1; }
+    .bsub { font-size: 12px; font-weight: 600; color: var(--mut); }
+    .blist { display: flex; flex-direction: column; gap: 8px; }
+    .bpiece {
+      width: 100%; text-align: left; padding: var(--spy) 12px; border-radius: 10px; background: var(--code);
+      border: 1.5px solid #3b4c6b; font-size: var(--cs); line-height: var(--clh); white-space: pre-wrap;
+      word-break: break-word; overflow-wrap: anywhere; display: flex; align-items: center; gap: 10px;
+    }
+    .bpiece:active { transform: scale(0.98); border-color: var(--blue); background: #172540; }
+    .plus {
+      width: 24px; height: 24px; border-radius: 6px; background: rgba(56, 189, 248, 0.15); color: var(--blue);
+      font-size: 16px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .bempty { text-align: center; padding: 14px 8px; color: var(--mut); font-size: 13.5px; }
+
+    /* Feedback + Visualizador animado + Clave de Examen */
+    .fb { border-radius: 18px; padding: 15px; animation: fadeIn 0.25s ease; }
+    .fb.success { background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.92)); border: 1.5px solid rgba(52, 211, 153, 0.55); }
+    .fb.error { background: linear-gradient(180deg, rgba(251, 113, 133, 0.14), rgba(15, 23, 42, 0.92)); border: 1.5px solid rgba(251, 113, 133, 0.55); }
+    .fb-t { margin: 0 0 8px; font-size: calc(var(--ui) * 1.1); font-weight: 900; }
+    .fb.success .fb-t { color: #6ee7b7; }
+    .fb.error .fb-t { color: #fda4af; }
+    .fb-txt { margin: 0; color: #e2e8f0; font-size: var(--ui); line-height: 1.5; }
+    .pkey { margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(129, 140, 248, 0.12); border-left: 4px solid var(--indigo); color: #e0e7ff; font-size: calc(var(--ui) * 0.95); }
+    .pkey-t { font-weight: 800; color: #a5b4fc; margin-bottom: 4px; }
+
+    .viz { margin: 12px 0; padding: 12px; border-radius: 14px; background: #0b1326; border: 1px solid var(--bd); }
+    .viz-c { font-size: 12px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px; }
+    .vchain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .vptr {
+      padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 800;
+      background: rgba(251, 191, 36, 0.18); border: 1px solid rgba(251, 191, 36, 0.55); color: #fde68a; animation: pulse 1.8s infinite;
+    }
+    .vptr.rear { background: rgba(196, 181, 253, 0.18); border-color: rgba(196, 181, 253, 0.55); color: #ddd6fe; }
+    .vnode {
+      display: inline-flex; border-radius: 9px; border: 1.5px solid var(--blue); background: #172540; overflow: hidden;
+      font-size: 13px; font-weight: 700; opacity: 0; transform: translateY(8px) scale(0.95); animation: pop 0.4s forwards ease-out;
+    }
+    .vnode.hl { border-color: var(--green); box-shadow: 0 0 12px rgba(52, 211, 153, 0.35); }
+    .vnd { padding: 6px 9px; color: #f8fafc; }
+    .vnn { padding: 6px 7px; background: rgba(56, 189, 248, 0.18); border-left: 1px solid rgba(56, 189, 248, 0.4); color: #7dd3fc; font-size: 11px; display: flex; align-items: center; }
+    .varr { color: var(--dim); font-weight: 900; }
+    .vnull { padding: 5px 9px; border-radius: 7px; background: rgba(148, 163, 184, 0.12); border: 1px dashed var(--dim); color: var(--mut); font-size: 12px; font-weight: 800; }
+    .varr-wrap { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; }
+    .vcol { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 52px; }
+    .vtope { font-size: 11px; font-weight: 800; color: #fde68a; background: rgba(251, 191, 36, 0.18); border: 1px solid rgba(251, 191, 36, 0.5); padding: 2px 6px; border-radius: 6px; animation: bob 1.3s infinite; }
+    .vcell { width: 100%; min-height: 40px; padding: 6px; border-radius: 8px; border: 1.5px solid var(--bd2); background: #172540; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; animation: pop 0.35s forwards; }
+    .vcell.act { border-color: var(--green); background: rgba(52, 211, 153, 0.18); color: #a7f3d0; }
+    .vcell.emp { border-style: dashed; background: rgba(15, 23, 42, 0.6); color: #475569; }
+    .vidx { font-size: 11px; color: var(--mut); }
+    .vnote { margin-top: 8px; font-size: 12.5px; color: #cbd5e1; }
+
+    /* Pestaña Mi Progreso y Modal */
+    .sgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .sbox { background: var(--card); border: 1px solid var(--bd); border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 4px; }
+    .slbl { font-size: 12.5px; color: var(--mut); font-weight: 700; }
+    .sval { font-size: 24px; font-weight: 900; }
+    .prow { margin-top: 10px; }
+    .phead { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+    .ptrack { height: 10px; border-radius: 999px; background: var(--code); border: 1px solid var(--bd); overflow: hidden; }
+    .pfill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #818cf8); transition: width 0.35s ease; }
+    .pfill.g { background: linear-gradient(90deg, #10b981, #34d399); }
+    .fitem { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--code); border: 1px solid rgba(251, 113, 133, 0.3); margin-top: 8px; }
+    .finfo { min-width: 0; flex: 1; }
+    .fname { font-weight: 800; font-size: 14px; }
+    .fmeta { font-size: 12px; color: #fda4af; margin-top: 2px; }
+    .bprac { padding: 8px 11px; border-radius: 9px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc; font-size: 12.5px; font-weight: 800; flex-shrink: 0; }
+    .rgroup { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .bdanger { width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 10px; background: rgba(251, 113, 133, 0.12); border: 1.5px solid rgba(251, 113, 133, 0.45); color: #fecdd3; font-weight: 800; font-size: 14px; }
+    .sbanner { padding: 12px 14px; border-radius: 14px; background: rgba(52, 211, 153, 0.14); border: 1.5px solid rgba(52, 211, 153, 0.45); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    .mback { position: fixed; inset: 0; z-index: 100; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 18px; }
+    .mback.open { display: flex; }
+    .mcard { width: 100%; max-width: 420px; background: var(--card); border: 1.5px solid var(--bd2); border-radius: 18px; padding: 20px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6); animation: fadeIn 0.2s ease; }
+    .mtitle { margin: 0 0 8px; font-size: 19px; font-weight: 900; }
+    .mbody { margin: 0 0 16px; color: #cbd5e1; font-size: 15px; line-height: 1.5; }
+    .macts { display: flex; flex-direction: column; gap: 8px; }
+
+    /* Colores de sintaxis Java */
+    .tk { color: var(--syn-kw); font-weight: 700; }
+    .tt { color: var(--syn-type); }
+    .ts { color: var(--syn-str); }
+    .tn { color: var(--syn-num); }
+    .tc { color: var(--syn-com); font-style: italic; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes shakeX { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+    @keyframes pop { to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 rgba(251,191,36,0)} 50%{box-shadow:0 0 10px rgba(251,191,36,0.35)} }
+    @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Cabecera fija superior -->
+    <header class="hdr">
+      <div class="hdr-r1">
+        <div class="brand"><span class="brand-ico">{J}</span><span>Java Puzle</span></div>
+        <div class="hud">
+          <span class="pill streak" id="hudStreak">🔥 0</span>
+          <span class="pill score" id="hudScore">⭐ 0</span>
+        </div>
+      </div>
+      <div class="hdr-r2">
+        <button class="lives" id="livesBar" type="button" aria-label="Vidas restantes"></button>
+        <div class="fonts" role="group" aria-label="Tamaño de fuente">
+          <button class="fbtn" data-font-set="sm" type="button">A-</button>
+          <button class="fbtn" data-font-set="md" type="button">A</button>
+          <button class="fbtn" data-font-set="lg" type="button">A+</button>
+          <button class="fbtn" data-font-set="xl" type="button">A++</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3 Pestañas principales con insignia visual -->
+    <nav class="tabs" aria-label="Pestañas principales">
+      <button class="tbtn active" id="tabBtnBase" data-tab="base" type="button">
+        <span class="tbadge b-base">28 retos</span>
+        <span>📚 Base: Pilas y Colas</span>
+      </button>
+      <button class="tbtn tnew" id="tabBtnSim" data-tab="simulacro" type="button">
+        <span class="tbadge b-new">NUEVO · 20</span>
+        <span>🆕 Simulacro Real Profesor</span>
+      </button>
+      <button class="tbtn" id="tabBtnProg" data-tab="progreso" type="button">
+        <span class="tbadge b-stat" id="progBadge">0/48</span>
+        <span>📊 Mi Progreso</span>
+      </button>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="main">
+      <section id="gameView">
+        <div class="diffs" id="diffGrid"></div>
+
+        <div class="deck" style="margin-top:10px;">
+          <span id="deckCounter">Reto 1 de 7 · Aleatorio</span>
+          <div class="deck-btns">
+            <button class="mbtn" id="btnPrevPuzzle" type="button">◀ Anterior</button>
+            <button class="mbtn" id="btnNextPuzzle" type="button">Saltar ▶</button>
+          </div>
+        </div>
+
+        <div id="seriesDoneWrap" class="hidden" style="margin-top:10px;"></div>
+
+        <article class="card" style="margin-top:10px;">
+          <div class="meta" id="puzzleMeta"></div>
+          <h1 class="ptitle" id="puzzleTitle"></h1>
+          <p class="pdesc" id="puzzleDesc"></p>
+
+          <div class="hints hidden" id="hintsBox"></div>
+
+          <div class="editor">
+            <div class="ctx mono hidden" id="codePrefix"></div>
+            <div class="slots" id="slotsList"></div>
+            <div class="ctx mono hidden" id="codeSuffix"></div>
+          </div>
+
+          <div class="acts">
+            <button class="bhint" id="btnHint" type="button">💡 Pista (2/2)</button>
+            <button class="bclr" id="btnClear" type="button">↺ Limpiar</button>
+          </div>
+          <button class="brun" id="btnRun" type="button">▶ COMPROBAR CÓDIGO (RUN)</button>
+        </article>
+
+        <div id="feedbackWrap" class="hidden" style="margin-top:12px;"></div>
+
+        <section class="card" style="margin-top:12px;">
+          <div class="bhdr">
+            <span>🧩 Banco de piezas</span>
+            <span class="bsub" id="bankSub">Toca una pieza para colocarla</span>
+          </div>
+          <div class="blist" id="bankList"></div>
+        </section>
+      </section>
+
+      <section id="progressView" class="hidden"></section>
+    </main>
+  </div>
+
+  <!-- Modal ligero (recuperación de vidas y confirmación de reinicios) -->
+  <div class="mback" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="mcard">
+      <h2 class="mtitle" id="modalTitle"></h2>
+      <p class="mbody" id="modalBody"></p>
+      <div class="macts" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =====================================================================
+         BANCO COMPLETO DE 48 PUZLES (28 BASE + 20 SIMULACRO REAL PROFESOR)
+         Fácil: 2-3 huecos | Medio: 4-6 huecos
+         Difícil: 7-10 huecos + 2 trampas | Muy Difícil: 11-15 huecos + 3 trampas
+         ===================================================================== */
+      const PUZZLES = [
+        /* ================= PESTAÑA 1: BASE: PILAS Y COLAS (28) ================= */
+        // --- BASE · FÁCIL (7) ---
+        {
+          id: "base-f1", tab: "base", diff: "facil", block: "Fase 1 · Node",
+          title: "Atributos básicos de la clase Node",
+          desc: "Declara los dos campos esenciales de un nodo enlazado para cadenas: el dato <code>data</code> y la referencia <code>next</code>.",
+          prefix: "class Node {", suffix: "}",
+          solution: ["  String data;", "  Node next;"],
+          traps: [],
+          hints: [
+            "Cada nodo guarda primero el texto (String data) y después el enlace al siguiente nodo.",
+            "Un nodo apunta a otro objeto del mismo tipo: Node next;."
+          ],
+          profKey: "En estructuras enlazadas, un nodo es autorreferencial: contiene un dato y una referencia del mismo tipo Node al siguiente elemento.",
+          errorDefault: "Coloca primero el atributo String data; y después la referencia Node next;.",
+          viz: { type: "linked-stack", caption: "Anatomía de un Node", ptr: "node", nodes: ["data"], highlightIndex: 0, note: "Cada objeto Node almacena su String y una flecha (next) hacia el siguiente nodo o null." }
+        },
+        {
+          id: "base-f2", tab: "base", diff: "facil", block: "Fase 1 · Node",
+          title: "Constructor simple de Node(String data)",
+          desc: "Inicializa el dato recibido con <code>this</code> y deja el enlace <code>next</code> apuntando a <code>null</code>.",
+          prefix: "Node(String data) {", suffix: "}",
+          solution: ["  this.data = data;", "  this.next = null;"],
+          traps: [],
+          hints: [
+            "Usa this.data para diferenciar el atributo del parámetro data.",
+            "Al crear un nodo suelto, su enlace siguiente empieza en null."
+          ],
+          profKey: "Inicializar explícitamente this.next = null; evita confusiones al leer trazas en examen y deja claro que el nodo no apunta a nada todavía.",
+          errorDefault: "Asigna primero this.data = data; y luego inicializa this.next = null;.",
+          viz: { type: "linked-stack", caption: "Nodo recién creado", ptr: "nuevo", nodes: ['"Hola"'], highlightIndex: 0, note: "El nuevo nodo guarda el texto y apunta directamente a null." }
+        },
+        {
+          id: "base-f3", tab: "base", diff: "facil", block: "Fase 2 · StringStack",
+          title: "Puntero top y método isEmpty()",
+          desc: "Declara la cima privada <code>top</code> y el método <code>isEmpty()</code> que comprueba si la pila está vacía.",
+          prefix: "public class StringStack {", suffix: "  }\n}",
+          solution: ["  private Node top;", "  public boolean isEmpty() {", "    return top == null;"],
+          traps: [],
+          hints: [
+            "El atributo private Node top; siempre va antes de los métodos.",
+            "Una pila enlazada está vacía exactamente cuando top == null."
+          ],
+          profKey: "En examen, escribir return top == null; es mucho más limpio y valorado que un if/else devolviendo true o false.",
+          errorDefault: "Declara private Node top;, abre public boolean isEmpty() { y devuelve top == null;.",
+          viz: { type: "linked-stack", caption: "Pila vacía (isEmpty() == true)", ptr: "top", nodes: [], note: "Cuando top apunta directamente a null, no hay ningún nodo en la pila." }
+        },
+        {
+          id: "base-f4", tab: "base", diff: "facil", block: "Fase 2 · StringStack",
+          title: "Caso base de pila vacía en peek()",
+          desc: "Protege el método <code>peek()</code> para evitar <code>NullPointerException</code> devolviendo <code>null</code> si <code>top</code> está vacío.",
+          prefix: "public String peek() {", suffix: "  return top.data;\n}",
+          solution: ["  if (top == null) {", "    return null;", "  }"],
+          traps: [],
+          hints: [
+            "Antes de leer top.data debes comprobar si top == null.",
+            "Si está vacía, sal del método devolviendo null y cierra la llave del if."
+          ],
+          profKey: "Nunca accedas a top.data ni top.next sin haber verificado antes top == null; es el fallo nº 1 de NullPointerException en examen.",
+          errorDefault: "Comprueba if (top == null) {, devuelve null y cierra el bloque }.",
+          viz: { type: "linked-stack", caption: "Guardia anti-NullPointerException", ptr: "top", nodes: ['"A"', '"B"'], highlightIndex: 0, note: "Solo si top != null es seguro consultar top.data." }
+        },
+        {
+          id: "base-f5", tab: "base", diff: "facil", block: "Fase 3 · StringQueue",
+          title: "Atributos esenciales de StringQueue",
+          desc: "Declara los punteros <code>front</code> (frente), <code>rear</code> (final) y el contador <code>size</code> de una cola enlazada.",
+          prefix: "public class StringQueue {", suffix: "}",
+          solution: ["  private Node front;", "  private Node rear;", "  private int size;"],
+          traps: [],
+          hints: [
+            "Una cola FIFO necesita referencia al frente (front) para sacar y al final (rear) para insertar en O(1).",
+            "Al final añade el contador entero private int size;."
+          ],
+          profKey: "Mantener ambos punteros front y rear permite que tanto enqueue() como dequeue() se ejecuten en tiempo constante O(1).",
+          errorDefault: "Ordena primero private Node front;, luego private Node rear; y por último private int size;.",
+          viz: { type: "linked-queue", caption: "Punteros de StringQueue", frontLabel: "front", rearLabel: "rear", nodes: ['"1º"', '"2º"'], note: "front señala por dónde salen los datos y rear por dónde entran." }
+        },
+        {
+          id: "base-f6", tab: "base", diff: "facil", block: "Fase 3 · StringQueue",
+          title: "Método isEmpty() en StringQueue",
+          desc: "Construye el método <code>isEmpty()</code> que indica si la cola no contiene ningún nodo.",
+          prefix: "public class StringQueue {\n  private Node front, rear;", suffix: "}",
+          solution: ["  public boolean isEmpty() {", "    return front == null;", "  }"],
+          traps: [],
+          hints: [
+            "El tipo de retorno de isEmpty() es boolean.",
+            "Si front es null, la cola está vacía."
+          ],
+          profKey: "En una cola bien implementada, front == null siempre implica que rear también es null.",
+          errorDefault: "Abre public boolean isEmpty() {, retorna front == null; y cierra con }.",
+          viz: { type: "linked-queue", caption: "Cola vacía", frontLabel: "front", rearLabel: "rear", nodes: [], note: "Si front == null, la cola no tiene elementos." }
+        },
+        {
+          id: "base-f7", tab: "base", diff: "facil", block: "Fase 4 · Recorridos",
+          title: "Esqueleto del bucle while sin destruir top",
+          desc: "Ordena las 3 líneas clave para recorrer una pila usando un puntero auxiliar <code>current</code> sin modificar <code>top</code>.",
+          prefix: "public void traverse() {", suffix: "  }\n}",
+          solution: ["  Node current = top;", "  while (current != null) {", "    current = current.next;"],
+          traps: [],
+          hints: [
+            "Nunca avances top directamente: crea primero Node current = top;.",
+            "La condición del bucle es current != null y dentro se avanza con current = current.next;."
+          ],
+          profKey: "Regla de oro: si haces top = top.next dentro de un recorrido de lectura, destruyes la pila entera. Usa siempre una variable auxiliar current.",
+          errorDefault: "Declara Node current = top;, abre while (current != null) { y avanza con current = current.next;.",
+          viz: { type: "linked-stack", caption: "Recorrido seguro con puntero auxiliar", ptr: "top / current", nodes: ['"n1"', '"n2"', '"n3"'], highlightIndex: 1, note: "current avanza nodo a nodo mientras top permanece intacto en la cima." }
+        },
+
+        // --- BASE · MEDIO (7) ---
+        {
+          id: "base-m1", tab: "base", diff: "medio", block: "Fase 1 · Node",
+          title: "Clase Node con constructor de 2 parámetros",
+          desc: "Completa la declaración de <code>Node</code> con sus dos campos y el constructor <code>Node(String data, Node next)</code>.",
+          prefix: "// Nodo enlazado con enlace directo", suffix: "  }\n}",
+          solution: ["class Node {", "  String data;", "  Node next;", "  Node(String data, Node next) {", "    this.data = data;", "    this.next = next;"],
+          traps: [],
+          hints: [
+            "Empieza declarando class Node { seguido de sus dos atributos.",
+            "Después abre el constructor Node(String data, Node next) { y asigna ambos campos con this."
+          ],
+          profKey: "Un constructor de 2 parámetros permite apilar en una sola línea limpia: top = new Node(item, top);.",
+          errorDefault: "Declara class Node {, sus campos data y next, abre el constructor y asigna this.data y this.next.",
+          viz: { type: "linked-stack", caption: "Construcción enlazada directa", ptr: "nuevo", nodes: ['"nuevo"', '"anterior"'], highlightIndex: 0, note: "El parámetro next conecta el nodo nuevo al instante con el resto de la cadena." }
+        },
+        {
+          id: "base-m2", tab: "base", diff: "medio", block: "Fase 2 · StringStack",
+          title: "Método push(String item) paso a paso",
+          desc: "Apila un nuevo elemento creando un <code>Node</code>, enlazándolo a la cima actual y actualizando <code>top</code>.",
+          prefix: "// Inserción LIFO en StringStack", suffix: "",
+          solution: ["public void push(String item) {", "  Node newNode = new Node(item);", "  newNode.next = top;", "  top = newNode;", "}"],
+          traps: [],
+          hints: [
+            "¡El orden importa! Primero enlaza newNode.next = top; antes de mover top.",
+            "Si movieras top = newNode; antes, perderías la referencia al resto de la pila."
+          ],
+          profKey: "Orden sagrado de push(): 1) crear nodo, 2) apuntar newNode.next al antiguo top, 3) mover top al nuevo nodo.",
+          errorDefault: "Recuerda el orden crítico: crea newNode, haz newNode.next = top; y solo después top = newNode;.",
+          viz: { type: "linked-stack", caption: 'Operación push("Java")', ptr: "top", nodes: ['"Java"', '"C"', '"SQL"'], highlightIndex: 0, note: "El nuevo nodo se coloca al principio y hereda el enlace al antiguo top." }
+        },
+        {
+          id: "base-m3", tab: "base", diff: "medio", block: "Fase 2 · StringStack",
+          title: "Método peek() completo en StringStack",
+          desc: "Consulta el elemento de la cima sin eliminarlo, devolviendo <code>null</code> si la pila está vacía.",
+          prefix: "// Consultar cima sin desapilar", suffix: "",
+          solution: ["public String peek() {", "  if (top == null) {", "    return null;", "  }", "  return top.data;", "}"],
+          traps: [],
+          hints: [
+            "Primero comprueba el caso base if (top == null) para devolver null.",
+            "Fuera del if, devuelve top.data sin modificar el puntero top."
+          ],
+          profKey: "A diferencia de pop(), peek() nunca modifica top ni reduce el tamaño de la pila.",
+          errorDefault: "Verifica if (top == null) antes de retornar top.data.",
+          viz: { type: "linked-stack", caption: 'peek() devuelve "A" sin quitarlo', ptr: "top", nodes: ['"A"', '"B"'], highlightIndex: 0, note: "La estructura queda exactamente igual tras llamar a peek()." }
+        },
+        {
+          id: "base-m4", tab: "base", diff: "medio", block: "Fase 2 · StringStack",
+          title: "Método push compacto con contador size",
+          desc: "Implementa <code>push(String item)</code> en forma compacta usando el constructor de dos argumentos y actualiza <code>size</code>.",
+          prefix: "// Pila con tamaño controlado", suffix: "",
+          solution: ["public void push(String item) {", "  top = new Node(item, top);", "  size++;", "}"],
+          traps: [],
+          hints: [
+            "Java evalúa primero new Node(item, top) usando el valor antiguo de top y luego lo asigna a top.",
+            "No olvides incrementar size++ antes de cerrar la llave."
+          ],
+          profKey: "En Java, top = new Node(item, top); funciona porque primero se evalúa el lado derecho (el top antiguo) y al final se actualiza la variable top.",
+          errorDefault: "Abre push, ejecuta top = new Node(item, top);, incrementa size++ y cierra }.",
+          viz: { type: "linked-stack", caption: "top = new Node(item, top) · size = 3", ptr: "top", nodes: ['"item"', '"B"', '"A"'], highlightIndex: 0, note: "Una única línea sustituye crear el nodo, enlazar next y mover top." }
+        },
+        {
+          id: "base-m5", tab: "base", diff: "medio", block: "Fase 3 · StringQueue",
+          title: "Método peek() en StringQueue",
+          desc: "Devuelve el primer texto de la cola (<code>front.data</code>) sin extraerlo, o <code>null</code> si está vacía.",
+          prefix: "// Consultar frente FIFO", suffix: "",
+          solution: ["public String peek() {", "  if (front == null) {", "    return null;", "  }", "  return front.data;", "}"],
+          traps: [],
+          hints: [
+            "En una cola, el siguiente elemento en salir siempre está en front.",
+            "Comprueba if (front == null) antes de acceder a front.data."
+          ],
+          profKey: "En una cola FIFO, peek() lee front.data (nunca rear.data) y deja front intacto.",
+          errorDefault: "Comprueba si front == null para devolver null y después retorna front.data.",
+          viz: { type: "linked-queue", caption: "peek() lee el nodo front", frontLabel: "front", rearLabel: "rear", nodes: ['"Primero"', '"Segundo"', '"Tercero"'], highlightIndex: 0, note: "El primer elemento en entrar es el primero consultado por peek()." }
+        },
+        {
+          id: "base-m6", tab: "base", diff: "medio", block: "Fase 4 · Recorridos",
+          title: "Contar nodos de una pila con while",
+          desc: "Recorre la pila con <code>current</code> desde <code>top</code> para calcular cuántos nodos contiene sin vaciarla.",
+          prefix: "public int size() {", suffix: "  return count;\n}",
+          solution: ["  int count = 0;", "  Node current = top;", "  while (current != null) {", "    count++;", "    current = current.next;", "  }"],
+          traps: [],
+          hints: [
+            "Inicializa el contador count = 0 y el puntero auxiliar current = top antes del bucle.",
+            "Dentro del while, suma 1 a count y avanza current = current.next;."
+          ],
+          profKey: "Si te olvidases de current = current.next; dentro del while, provocarías un bucle infinito en el examen.",
+          errorDefault: "Declara count y current, recorre con while (current != null), incrementa count++ y avanza current.",
+          viz: { type: "linked-stack", caption: "Recorrido contador: count = 3", ptr: "top", nodes: ['"1"', '"2"', '"3"'], highlightIndex: 2, note: "Al llegar a null el bucle termina y devuelve el conteo exacto." }
+        },
+        {
+          id: "base-m7", tab: "base", diff: "medio", block: "Fase 4 · Recorridos",
+          title: "Imprimir elementos de StringQueue",
+          desc: "Muestra por consola cada cadena de la cola desde <code>front</code> hasta el final sin extraer ningún nodo.",
+          prefix: "public void printAll() {", suffix: "}",
+          solution: ["  Node current = front;", "  while (current != null) {", "    System.out.println(current.data);", "    current = current.next;", "  }"],
+          traps: [],
+          hints: [
+            "Empieza situando Node current = front;.",
+            "Primero imprime current.data y después avanza current = current.next;."
+          ],
+          profKey: "Imprimir antes de avanzar es vital: si avanzas primero a current.next, te saltas el primer nodo y puedes lanzar NullPointerException al final.",
+          errorDefault: "Inicia current = front;, imprime current.data dentro del while y avanza después.",
+          viz: { type: "linked-queue", caption: "Impresión FIFO sin modificar la cola", frontLabel: "front", rearLabel: "rear", nodes: ['"Ana"', '"Luis"', '"Eva"'], highlightIndex: 0, note: "Salida: Ana, Luis, Eva. Los punteros front y rear siguen en su sitio." }
+        },
+
+        // --- BASE · DIFÍCIL (7 · 7-10 huecos + 2 trampas) ---
+        {
+          id: "base-d1", tab: "base", diff: "dificil", block: "Fase 2 · StringStack",
+          title: "Método pop() completo en StringStack",
+          desc: "Extrae y devuelve el texto de la cima. Si está vacía devuelve <code>null</code>. ¡Cuidado con las 2 líneas trampa!",
+          prefix: "// Extracción LIFO segura", suffix: "",
+          solution: ["public String pop() {", "  if (top == null) {", "    return null;", "  }", "  String value = top.data;", "  top = top.next;", "  return value;", "}"],
+          traps: [
+            { code: "  top.next = top;", reason: "¡Línea trampa! Hacer top.next = top; crea un ciclo infinito sobre el primer nodo en lugar de avanzar la cima." },
+            { code: "  return top.data;", reason: "¡Línea trampa! Si devuelves top.data después de hacer top = top.next;, devolverías el segundo elemento o lanzarías NullPointerException." }
+          ],
+          hints: [
+            "Guarda top.data en una variable local (value) ANTES de mover top = top.next;.",
+            "Descarta la trampa que crea un ciclo (top.next = top) y la que devuelve top.data tras mover la cima."
+          ],
+          profKey: "Patrón clásico de pop(): 1) comprobar null, 2) guardar dato en variable temporal, 3) mover top = top.next, 4) devolver la variable temporal.",
+          errorDefault: "Revisa el orden: guarda String value = top.data; antes de actualizar top = top.next; y devuelve value.",
+          viz: { type: "linked-stack", caption: "pop() extrae la cima y desplaza top", ptr: "nuevo top", nodes: ['"B"', '"C"'], highlightIndex: 0, note: 'Se devolvió "A" y ahora top apunta al nodo "B".' }
+        },
+        {
+          id: "base-d2", tab: "base", diff: "dificil", block: "Fase 2 · StringStack",
+          title: "push(String item) con validación de null",
+          desc: "Evita insertar valores <code>null</code> en la pila; si el texto es válido, apílalo e incrementa <code>size</code>.",
+          prefix: "// Inserción validada en StringStack", suffix: "",
+          solution: ["public void push(String item) {", "  if (item == null) {", "    return;", "  }", "  top = new Node(item, top);", "  size++;", "}"],
+          traps: [
+            { code: "  if (top == null) {", reason: "¡Línea trampa! No debes cancelar push() cuando top == null, porque una pila vacía SÍ debe aceptar el primer elemento." },
+            { code: "  size--;", reason: "¡Línea trampa! En push() se añade un elemento, así que el tamaño debe aumentar (size++), no disminuir." }
+          ],
+          hints: [
+            "Debes rechazar item == null con un return; temprano.",
+            "Aunque top sea null, push() debe funcionar perfectamente para el primer nodo."
+          ],
+          profKey: "Un error muy común en examen es confundir validar el parámetro (item == null) con validar la pila (top == null).",
+          errorDefault: "Comprueba if (item == null) { return; } antes de ejecutar top = new Node(item, top); y size++;.",
+          viz: { type: "linked-stack", caption: "push validado · size incrementado", ptr: "top", nodes: ['"válido"', '"previo"'], highlightIndex: 0, note: "Los valores null se ignoran sin alterar la pila ni el contador size." }
+        },
+        {
+          id: "base-d3", tab: "base", diff: "dificil", block: "Fase 3 · StringQueue",
+          title: "Método enqueue(String item) en StringQueue",
+          desc: "Inserta un nodo al final de la cola contemplando tanto el caso de cola vacía como el caso general.",
+          prefix: "// Inserción FIFO por rear", suffix: "}",
+          solution: ["public void enqueue(String item) {", "  Node newNode = new Node(item);", "  if (rear == null) {", "    front = newNode;", "    rear = newNode;", "  } else {", "    rear.next = newNode;", "    rear = newNode;", "  }"],
+          traps: [
+            { code: "    front.next = newNode;", reason: "¡Línea trampa! Enlazar a front.next rompería la cola a partir del tercer elemento; siempre se enlaza tras rear.next." },
+            { code: "    newNode.next = rear;", reason: "¡Línea trampa! Eso enlazaría al revés (hacia atrás). El nuevo nodo debe ir DETRÁS de rear: rear.next = newNode;." }
+          ],
+          hints: [
+            "Si rear == null (cola vacía), tanto front como rear apuntan al newNode.",
+            "En el else, primero engancha rear.next = newNode; y luego mueve rear = newNode;."
+          ],
+          profKey: "Al insertar el primer elemento en una cola vacía, front y rear DEBEN apuntar ambos al nuevo nodo.",
+          errorDefault: "Comprueba rear == null para asignar front y rear; en el else haz rear.next = newNode; y luego rear = newNode;.",
+          viz: { type: "linked-queue", caption: 'enqueue("C") añade al final', frontLabel: "front", rearLabel: "rear", nodes: ['"A"', '"B"', '"C"'], highlightIndex: 2, note: 'El nodo "C" se enlaza tras rear y pasa a ser el nuevo rear.' }
+        },
+        {
+          id: "base-d4", tab: "base", diff: "dificil", block: "Fase 3 · StringQueue",
+          title: "Método dequeue() cuidando cuando queda vacía",
+          desc: "Extrae el frente de la cola y recuerda poner <code>rear = null</code> si al avanzar <code>front</code> la cola queda vacía.",
+          prefix: "// Extracción FIFO completa", suffix: "}",
+          solution: ["public String dequeue() {", "  if (front == null) {", "    return null;", "  }", "  String value = front.data;", "  front = front.next;", "  if (front == null) {", "    rear = null;", "  }", "  return value;"],
+          traps: [
+            { code: "  rear = rear.next;", reason: "¡Línea trampa! En dequeue() se extrae por front, no se avanza rear (que siempre apunta al último nodo, cuyo next es null)." },
+            { code: "  if (rear == null) {", reason: "¡Línea trampa! Justo tras mover front = front.next;, quien se vuelve null al vaciarse la cola es front, no rear." }
+          ],
+          hints: [
+            "Guarda front.data antes de hacer front = front.next;.",
+            "Si tras avanzar front resulta ser null, debes actualizar rear = null; para no dejar un puntero colgando."
+          ],
+          profKey: "El caso crítico de dequeue(): cuando sacas el último elemento, front pasa a null pero rear seguiría apuntando al nodo borrado si no haces rear = null;.",
+          errorDefault: "Guarda front.data, avanza front = front.next; y si front == null pon rear = null; antes de retornar value.",
+          viz: { type: "linked-queue", caption: "dequeue() libera el frente", frontLabel: "front", rearLabel: "rear", nodes: ['"B"', '"C"'], highlightIndex: 0, note: "Si solo quedaba un nodo, tanto front como rear pasan a null." }
+        },
+        {
+          id: "base-d5", tab: "base", diff: "dificil", block: "Fase 4 · Recorridos",
+          title: "Buscar texto con contains(String target)",
+          desc: "Recorre la pila comparando cadenas correctamente con <code>.equals()</code> y evitando <code>NullPointerException</code>.",
+          prefix: "// Búsqueda segura de cadenas en Java", suffix: "  }\n  return false;\n}",
+          solution: ["public boolean contains(String target) {", "  if (target == null) {", "    return false;", "  }", "  Node current = top;", "  while (current != null) {", "    if (target.equals(current.data)) {", "      return true;", "    }", "    current = current.next;"],
+          traps: [
+            { code: "    if (current.data == target) {", reason: "¡Línea trampa! En Java, == compara referencias de memoria, NO el contenido de dos String. Usa .equals()." },
+            { code: "    top = top.next;", reason: "¡Línea trampa! Avanzar top destruiría los nodos de la pila durante una simple búsqueda." }
+          ],
+          hints: [
+            "Nunca compares String con ==: usa target.equals(current.data).",
+            "Avanza siempre con current = current.next; (el cierre del bucle y return false; ya están al final)."
+          ],
+          profKey: "En Java, == compara direcciones de memoria. Para comparar el texto de dos String usa siempre .equals(), comprobando antes que no sea null.",
+          errorDefault: "Valida target == null, recorre con current y compara usando target.equals(current.data).",
+          viz: { type: "linked-stack", caption: 'contains("Java") → true', ptr: "current", nodes: ['"HTML"', '"Java"', '"CSS"'], highlightIndex: 1, note: "Al encontrar coincidencia con .equals(), retorna true de inmediato." }
+        },
+        {
+          id: "base-d6", tab: "base", diff: "dificil", block: "Fase 4 · Recorridos",
+          title: "Consultar el fondo de StringStack sin destruirla",
+          desc: "Devuelve el último nodo (el fondo de la pila) avanzando mientras <code>current.next != null</code>.",
+          prefix: "// Obtener el elemento más antiguo de la pila", suffix: "}",
+          solution: ["public String peekBottom() {", "  if (top == null) {", "    return null;", "  }", "  Node current = top;", "  while (current.next != null) {", "    current = current.next;", "  }", "  return current.data;"],
+          traps: [
+            { code: "  while (current != null) {", reason: "¡Línea trampa! Si usas while (current != null), al salir del bucle current vale null y current.data lanzará NullPointerException." },
+            { code: "  return top.data;", reason: "¡Línea trampa! top.data es la cima, no el fondo de la pila." }
+          ],
+          hints: [
+            "Debes pararte EN el último nodo (cuando current.next == null), no después de él.",
+            "Al terminar el while, current apunta justo al fondo y puedes devolver current.data."
+          ],
+          profKey: "Diferencia clave de examen: while (current != null) sirve para visitar todos los nodos; while (current.next != null) sirve para detenerte EN el último nodo.",
+          errorDefault: "Comprueba top == null, avanza mientras current.next != null y al salir devuelve current.data.",
+          viz: { type: "linked-stack", caption: "current se detiene en el último nodo", ptr: "top", nodes: ['"Cima"', '"Medio"', '"Fondo"'], highlightIndex: 2, note: 'En "Fondo", current.next es null y el bucle se detiene justo a tiempo.' }
+        },
+        {
+          id: "base-d7", tab: "base", diff: "dificil", block: "Fase 4 · toString",
+          title: "Construir toString() con StringBuilder",
+          desc: "Recorre <code>StringStack</code> y construye una cadena con flechas <code>\" -> \"</code> terminada en <code>\"null\"</code>.",
+          prefix: "// Representación visual de la pila", suffix: "}",
+          solution: ["public String toString() {", "  StringBuilder sb = new StringBuilder();", "  Node current = top;", "  while (current != null) {", "    sb.append(current.data);", '    sb.append(" -> ");', "    current = current.next;", "  }", '  sb.append("null");', "  return sb.toString();"],
+          traps: [
+            { code: "    sb.append(top.data);", reason: "¡Línea trampa! Añadir top.data dentro del while repetiría siempre el mismo primer elemento." },
+            { code: "  return sb;", reason: "¡Línea trampa! Un StringBuilder no es un String; debes llamar a sb.toString()." }
+          ],
+          hints: [
+            'Dentro del bucle añade current.data, luego " -> " y avanza current.',
+            'Fuera del bucle añade "null" y devuelve sb.toString().'
+          ],
+          profKey: "Usar StringBuilder dentro de un bucle evita crear decenas de objetos String temporales (pasa de O(n²) a O(n)).",
+          errorDefault: 'Crea StringBuilder, añade current.data y " -> " en el while, y al final añade "null" y retorna sb.toString().',
+          viz: { type: "linked-stack", caption: 'Salida: "A -> B -> null"', ptr: "top", nodes: ['"A"', '"B"'], highlightIndex: 0, note: "StringBuilder ensambla el texto completo en un solo recorrido O(n)." }
+        },
+
+        // --- BASE · MUY DIFÍCIL (7 · 11-15 huecos + 3 trampas) ---
+        {
+          id: "base-vd1", tab: "base", diff: "muy_dificil", block: "Fase 2 · StringStack",
+          title: "Modo Examen: pop() con size y limpieza segura",
+          desc: "Implementa <code>pop()</code> completo verificando <code>isEmpty()</code>, guardando el dato, desvinculando el nodo saliente y actualizando <code>size</code>.",
+          prefix: "// StringStack · pop() completo de examen", suffix: "",
+          solution: ["public String pop() {", "  if (isEmpty()) {", "    return null;", "  }", "  Node removed = top;", "  String data = removed.data;", "  top = top.next;", "  removed.next = null;", "  size--;", "  return data;", "}"],
+          traps: [
+            { code: "  size++;", reason: "¡Línea trampa! Al desapilar se elimina un elemento: debes decrementar con size--, no incrementar." },
+            { code: "  top.next = null;", reason: "¡Línea trampa! Poner top.next = null tras avanzar cortaría toda la pila restante. Quien se desvincula es removed.next = null;." },
+            { code: "  if (!isEmpty()) {", reason: "¡Línea trampa! La condición de guarda debe activarse cuando SÍ está vacía: if (isEmpty())." }
+          ],
+          hints: [
+            "Guarda la referencia Node removed = top; y su texto antes de desplazar top = top.next;.",
+            "Para ayudar al recolector de basura, haz removed.next = null;, luego size--; y devuelve data."
+          ],
+          profKey: "Desvincular removed.next = null; tras mover top evita referencias obsoletas y demuestra dominio de memoria en Java.",
+          errorDefault: "Ordena: guarda isEmpty(), Node removed = top, String data = removed.data, top = top.next, removed.next = null, size-- y return data.",
+          viz: { type: "linked-stack", caption: "pop() limpio con size--", ptr: "top", nodes: ['"2"', '"1"'], highlightIndex: 0, note: "El nodo extraído queda totalmente desconectado (removed.next = null)." }
+        },
+        {
+          id: "base-vd2", tab: "base", diff: "muy_dificil", block: "Fase 3 · StringQueue",
+          title: "Modo Examen: enqueue() validado con size++",
+          desc: "Construye <code>enqueue(String item)</code> rechazando <code>null</code>, enlazando correctamente <code>front</code>/<code>rear</code> y actualizando <code>size</code>.",
+          prefix: "// StringQueue · enqueue() completo", suffix: "",
+          solution: ["public void enqueue(String item) {", "  if (item == null) {", "    return;", "  }", "  Node newNode = new Node(item);", "  if (isEmpty()) {", "    front = newNode;", "    rear = newNode;", "  } else {", "    rear.next = newNode;", "    rear = newNode;", "  }", "  size++;", "}"],
+          traps: [
+            { code: "    rear = front;", reason: "¡Línea trampa! Asignar rear = front; en el else perdería el enlace al nuevo nodo y corrompería el puntero final." },
+            { code: "  if (item.equals(null)) {", reason: "¡Línea trampa! Si item es null, llamar a item.equals(...) lanza NullPointerException. Comprueba siempre con item == null." },
+            { code: "  size--;", reason: "¡Línea trampa! enqueue() añade un nodo: el contador debe subir con size++." }
+          ],
+          hints: [
+            "Primero rechaza item == null con return; y después instancia Node newNode = new Node(item);.",
+            "Divide en if (isEmpty()) { front = newNode; rear = newNode; } else { rear.next = newNode; rear = newNode; } y al final size++;."
+          ],
+          profKey: "Colocar size++; fuera del if/else evita duplicarlo en ambas ramas y garantiza que siempre se incremente exactamente una vez.",
+          errorDefault: "Valida item == null, crea newNode, separa el caso isEmpty() del else y termina con size++;.",
+          viz: { type: "linked-queue", caption: "enqueue() completo · size actualizado", frontLabel: "front", rearLabel: "rear", nodes: ['"Ticket1"', '"Ticket2"', '"Ticket3"'], highlightIndex: 2, note: "Tanto en cola vacía como poblada, front y rear quedan coherentes." }
+        },
+        {
+          id: "base-vd3", tab: "base", diff: "muy_dificil", block: "Fase 3 · StringQueue",
+          title: "Modo Examen: dequeue() completo con size--",
+          desc: "Implementa <code>dequeue()</code> completo con guardia <code>isEmpty()</code>, liberación de <code>rear = null</code> si queda vacía y decremento de <code>size</code>.",
+          prefix: "// StringQueue · dequeue() completo", suffix: "",
+          solution: ["public String dequeue() {", "  if (isEmpty()) {", "    return null;", "  }", "  String value = front.data;", "  front = front.next;", "  if (front == null) {", "    rear = null;", "  }", "  size--;", "  return value;", "}"],
+          traps: [
+            { code: "  String value = rear.data;", reason: "¡Línea trampa! Una cola es FIFO: siempre se extrae front.data, jamás rear.data." },
+            { code: "  front = rear.next;", reason: "¡Línea trampa! rear.next siempre es null; vaciarías la cola de golpe en la primera extracción." },
+            { code: "  if (size == 1) {", reason: "¡Línea trampa! Ya hemos movido front = front.next;, así que la condición directa y segura es if (front == null)." }
+          ],
+          hints: [
+            "Guarda front.data y avanza front = front.next;.",
+            "Justo después verifica if (front == null) { rear = null; }, haz size--; y devuelve value."
+          ],
+          profKey: "Comprobar if (front == null) { rear = null; } es obligatorio en toda cola enlazada para que la siguiente inserción no enlace sobre un nodo fantasma.",
+          errorDefault: "Comprueba isEmpty(), guarda front.data, avanza front, limpia rear si front == null, haz size-- y retorna value.",
+          viz: { type: "linked-queue", caption: "dequeue() consistente (FIFO)", frontLabel: "front", rearLabel: "rear", nodes: ['"Ticket2"', '"Ticket3"'], highlightIndex: 0, note: "Se extrajo Ticket1 y size bajó en 1." }
+        },
+        {
+          id: "base-vd4", tab: "base", diff: "muy_dificil", block: "Fase 4 · toString",
+          title: "Modo Examen: toString() de StringStack sin separador extra",
+          desc: "Devuelve <code>\"[]\"</code> si la pila está vacía, o <code>\"[a, b, c]\"</code> evitando la coma final con <code>if (current.next != null)</code>.",
+          prefix: "// Formato limpio sin coma sobrante", suffix: "}",
+          solution: ["public String toString() {", "  if (top == null) {", '    return "[]";', "  }", '  StringBuilder sb = new StringBuilder("[");', "  Node current = top;", "  while (current != null) {", "    sb.append(current.data);", "    if (current.next != null) {", '      sb.append(", ");', "    }", "    current = current.next;", "  }", '  sb.append("]");', "  return sb.toString();"],
+          traps: [
+            { code: "    if (current != null) {", reason: "¡Línea trampa! Dentro del while, current siempre es != null, así que añadiría una coma sobrante después del último elemento." },
+            { code: "    top = top.next;", reason: "¡Línea trampa! Modificar top en toString() destruiría la pila al imprimirla." },
+            { code: '  return "";', reason: '¡Línea trampa! El enunciado exige devolver "[]" cuando la pila está vacía.' }
+          ],
+          hints: [
+            'Maneja el caso base top == null devolviendo "[]" antes de crear el StringBuilder("[").',
+            'Añade ", " únicamente cuando current.next != null y cierra con "]" tras el bucle.'
+          ],
+          profKey: "El truco if (current.next != null) es la forma más limpia en examen de añadir separadores solo ENTRE elementos y nunca al final.",
+          errorDefault: 'Revisa el caso base "[]", el StringBuilder("["), la condición if (current.next != null) para ", " y el cierre "]".',
+          viz: { type: "linked-stack", caption: 'Salida exacta: ["uno", "dos", "tres"]', ptr: "top", nodes: ['"uno"', '"dos"', '"tres"'], highlightIndex: 2, note: "En el último nodo current.next es null, por lo que no se imprime coma." }
+        },
+        {
+          id: "base-vd5", tab: "base", diff: "muy_dificil", block: "Fase 4 · toString",
+          title: "Modo Examen: toString() de StringQueue [a, b, c]",
+          desc: "Recorre la cola desde <code>front</code> construyendo <code>[a, b, c]</code> con <code>StringBuilder</code> y devolviendo <code>\"[]\"</code> si está vacía.",
+          prefix: "// toString() completo de StringQueue", suffix: "}",
+          solution: ["public String toString() {", "  if (front == null) {", '    return "[]";', "  }", '  StringBuilder sb = new StringBuilder("[");', "  Node current = front;", "  while (current != null) {", "    sb.append(current.data);", "    if (current.next != null) {", '      sb.append(", ");', "    }", "    current = current.next;", "  }", '  return sb.append("]").toString();'],
+          traps: [
+            { code: "  Node current = rear;", reason: "¡Línea trampa! Si empiezas en rear, solo verás el último elemento porque rear.next es null." },
+            { code: "  if (rear == null) {", reason: "¡Línea trampa! Aunque suele coincidir, el recorrido arranca en front; comprueba front == null para coherencia." },
+            { code: "    sb.append(current.next.data);", reason: "¡Línea trampa! Acceder a current.next.data sin comprobar null lanza NullPointerException en el último nodo." }
+          ],
+          hints: [
+            "Empieza siempre desde front (nunca desde rear).",
+            'Añade ", " solo si current.next != null y finaliza con sb.append("]").toString().'
+          ],
+          profKey: "En una lista simplemente enlazada solo puedes recorrer hacia adelante (.next), así que una cola siempre se recorre desde front hasta null.",
+          errorDefault: 'Comprueba front == null, inicia current = front;, inserta ", " solo si current.next != null y cierra con "]".',
+          viz: { type: "linked-queue", caption: "Salida exacta: [a, b, c]", frontLabel: "front", rearLabel: "rear", nodes: ['"a"', '"b"', '"c"'], highlightIndex: 0, note: "Recorrido de izquierda a derecha desde front hasta rear." }
+        },
+        {
+          id: "base-vd6", tab: "base", diff: "muy_dificil", block: "Fase 4 · Recorridos",
+          title: "Modo Examen: invertir StringStack sin destruirla",
+          desc: "Crea y devuelve una nueva <code>StringStack</code> con los mismos elementos en orden invertido recorriendo con <code>current</code>.",
+          prefix: "// Aprovechar LIFO para invertir una pila", suffix: "",
+          solution: ["public StringStack reversedCopy() {", "  StringStack result = new StringStack();", "  if (top == null) {", "    return result;", "  }", "  Node current = top;", "  while (current != null) {", "    result.push(current.data);", "    current = current.next;", "  }", "  return result;", "}"],
+          traps: [
+            { code: "    result.push(this.pop());", reason: "¡Línea trampa! Llamar a this.pop() vaciaría la pila original, incumpliendo el requisito de no destruirla." },
+            { code: "  StringStack result = this;", reason: "¡Línea trampa! Asignar this no crea una copia nueva, solo copia la referencia al mismo objeto." },
+            { code: "    current = top.next;", reason: "¡Línea trampa! Hacer current = top.next; en cada vuelta genera un bucle infinito." }
+          ],
+          hints: [
+            "Instancia una nueva StringStack vacía: StringStack result = new StringStack();.",
+            "Al recorrer la pila original con current y hacer result.push(current.data), el comportamiento LIFO la invierte automáticamente."
+          ],
+          profKey: "Recorrer una pila de cima a fondo haciendo push() en otra pila nueva produce la pila invertida en O(n) sin alterar la original.",
+          errorDefault: "Crea result = new StringStack(), recorre con current desde top haciendo result.push(current.data) y retorna result.",
+          viz: { type: "linked-stack", caption: "Original: A→B→C · Invertida: C→B→A", ptr: "result.top", nodes: ['"C"', '"B"', '"A"'], highlightIndex: 0, note: 'El último nodo visitado ("C") queda en la cima de result.' }
+        },
+        {
+          id: "base-vd7", tab: "base", diff: "muy_dificil", block: "Fase 4 · Recorridos",
+          title: "Modo Examen: clonar StringQueue manteniendo FIFO",
+          desc: "Devuelve una copia independiente de la cola conservando exactamente el mismo orden FIFO mediante <code>enqueue()</code>.",
+          prefix: "// Copia profunda de una cola enlazada", suffix: "",
+          solution: ["public StringQueue copy() {", "  StringQueue clone = new StringQueue();", "  if (front == null) {", "    return clone;", "  }", "  Node current = front;", "  while (current != null) {", "    clone.enqueue(current.data);", "    current = current.next;", "  }", "  return clone;", "}"],
+          traps: [
+            { code: "    clone.enqueue(this.dequeue());", reason: "¡Línea trampa! Usar this.dequeue() destruiría los datos de la cola original." },
+            { code: "  clone.front = this.front;", reason: "¡Línea trampa! Copiar directamente la referencia front haría que ambas colas compartan los mismos nodos (copia superficial)." },
+            { code: "  Node current = rear;", reason: "¡Línea trampa! Empezar en rear solo clonaría el último elemento." }
+          ],
+          hints: [
+            "Crea clone = new StringQueue() y devuélvela enseguida si front == null.",
+            "Recorre con current desde front llamando a clone.enqueue(current.data) para mantener el orden FIFO."
+          ],
+          profKey: "Insertar por enqueue() mientras recorres desde front genera una copia profunda (nodos nuevos) en el mismo orden FIFO.",
+          errorDefault: "Crea clone = new StringQueue(), recorre con current desde front llamando a clone.enqueue(current.data) y devuelve clone.",
+          viz: { type: "linked-queue", caption: "Clon independiente con el mismo orden", frontLabel: "clone.front", rearLabel: "clone.rear", nodes: ['"1º"', '"2º"', '"3º"'], highlightIndex: 0, note: "Modificar la copia ya no afecta a los nodos de la cola original." }
+        },
+
+        /* ================= PESTAÑA 2: SIMULACRO REAL PROFESOR (20) ================= */
+        // --- SIMULACRO · FÁCIL (5) ---
+        {
+          id: "sim-f1", tab: "simulacro", diff: "facil", block: "Bloque A · BrowserHistory.java",
+          title: "Clase interna private static class Node y top",
+          desc: "Declara la clase interna <code>Node</code> sin getters/setters y el puntero <code>top</code> tal como los escribe el profesor en <code>BrowserHistory.java</code>.",
+          prefix: "public class BrowserHistory {", suffix: "}",
+          solution: [
+            "  private static class Node { String url; Node next;",
+            "    Node(String url, Node next) { this.url = url; this.next = next; } }",
+            "  private Node top;"
+          ],
+          traps: [],
+          hints: [
+            "Dentro de private static class Node van los campos String url; y Node next; sin getters ni setters.",
+            "El puntero de la cima de BrowserHistory es private Node top;."
+          ],
+          profKey: "El profesor usa private static class Node con acceso directo a node.url y node.next desde BrowserHistory: sin getters ni setters innecesarios.",
+          errorDefault: "Declara primero la cabecera de private static class Node con url/next, luego su constructor y finalmente private Node top;.",
+          viz: { type: "linked-stack", caption: "Estructura interna de BrowserHistory", ptr: "top", nodes: ['"uca.es"', '"google.es"'], highlightIndex: 0, note: "Como Node es clase interna privada, BrowserHistory accede directo a top.url y top.next." }
+        },
+        {
+          id: "sim-f2", tab: "simulacro", diff: "facil", block: "Bloque A · BrowserHistory.java",
+          title: "Método clearHistory() en BrowserHistory",
+          desc: "Vacía por completo el historial de navegación desconectando la cima <code>top</code> en tiempo constante O(1).",
+          prefix: "// Vaciar historial en BrowserHistory.java", suffix: "",
+          solution: ["public void clearHistory() {", "  top = null;", "}"],
+          traps: [],
+          hints: [
+            "En Java no necesitas borrar nodo a nodo manualmente: basta con hacer top = null;.",
+            "El Garbage Collector liberará todos los nodos inalcanzables automáticamente."
+          ],
+          profKey: "En Java, clearHistory() es una sola instrucción (top = null;) de coste O(1): al soltar la cabeza, toda la cadena queda lista para el recolector de basura.",
+          errorDefault: "Declara public void clearHistory() {, asigna top = null; y cierra con }.",
+          viz: { type: "linked-stack", caption: "clearHistory() → top = null", ptr: "top", nodes: [], note: "Historial completamente vacío en una sola operación O(1)." }
+        },
+        {
+          id: "sim-f3", tab: "simulacro", diff: "facil", block: "Bloque B · PilaEstatica.java",
+          title: "Método vacia() del Manual (PilaEstatica)",
+          desc: "Implementa <code>vacia()</code> usando exactamente el índice <code>tope</code> del manual (que empieza en <code>-1</code>).",
+          prefix: "public class PilaEstatica {\n  private int[] pila;\n  private int tope = -1;", suffix: "}",
+          solution: ["  public boolean vacia() {", "    return (tope < 0);", "  }"],
+          traps: [],
+          hints: [
+            "En el manual, una pila estática vacía tiene tope = -1.",
+            "La condición exacta del manual es return (tope < 0);."
+          ],
+          profKey: "En PilaEstatica del manual, tope vale -1 cuando no hay elementos y 0 cuando hay 1 elemento en pila[0]. Por eso vacia() devuelve (tope < 0).",
+          errorDefault: "Abre public boolean vacia() {, devuelve (tope < 0); y cierra con }.",
+          viz: { type: "static-stack", caption: "PilaEstatica vacía (tope = -1)", cells: [null, null, null, null], tope: -1, note: "Al ser tope < 0, vacia() devuelve true." }
+        },
+        {
+          id: "sim-f4", tab: "simulacro", diff: "facil", block: "Bloque B · PilaEstatica.java",
+          title: "Método limpiar() en PilaEstatica",
+          desc: "Reinicia la pila estática del manual devolviendo el índice <code>tope</code> a su valor inicial <code>-1</code>.",
+          prefix: "// Reiniciar PilaEstatica sin recrear el array", suffix: "",
+          solution: ["public void limpiar() {", "  tope = -1;", "}"],
+          traps: [],
+          hints: [
+            "No hace falta rellenar el array con ceros: basta con mover el puntero tope.",
+            "Al fijar tope = -1;, las futuras llamadas a apilar() sobrescribirán desde el índice 0."
+          ],
+          profKey: "En pilas estáticas sobre arrays, limpiar() solo reinicia tope = -1;. Cualquier dato antiguo en el array queda lógicamente borrado.",
+          errorDefault: "Declara public void limpiar() {, asigna tope = -1; y cierra la llave }.",
+          viz: { type: "static-stack", caption: "limpiar() resetea tope a -1", cells: [null, null, null, null], tope: -1, note: "La próxima llamada a apilar(x) hará tope++ (0) y guardará en pila[0]." }
+        },
+        {
+          id: "sim-f5", tab: "simulacro", diff: "facil", block: "Bloque C · Cola Dinámica",
+          title: "Punteros del Manual: primerElemento y ultimoElemento",
+          desc: "Declara los dos punteros con los nombres exactos del manual para la cola dinámica y comprueba si está vacía.",
+          prefix: "public class ColaDinamica {", suffix: "}",
+          solution: ["  private Nodo primerElemento;", "  private Nodo ultimoElemento;", "  public boolean vacia() { return primerElemento == null; }"],
+          traps: [],
+          hints: [
+            "El manual llama primerElemento al frente y ultimoElemento al final.",
+            "La cola está vacía cuando primerElemento == null."
+          ],
+          profKey: "Memoriza los identificadores exactos del manual (primerElemento y ultimoElemento) para no confundirlos con front/rear si el profesor te da el esqueleto.",
+          errorDefault: "Declara private Nodo primerElemento;, private Nodo ultimoElemento; y el método vacia().",
+          viz: { type: "linked-queue", caption: "ColaDinamica del manual", frontLabel: "primerElemento", rearLabel: "ultimoElemento", nodes: ["10", "20"], note: "primerElemento apunta al frente y ultimoElemento al último nodo encolado." }
+        },
+
+        // --- SIMULACRO · MEDIO (5) ---
+        {
+          id: "sim-m1", tab: "simulacro", diff: "medio", block: "Bloque A · BrowserHistory.java",
+          title: "Método visit(String url) en BrowserHistory",
+          desc: "Valida que la URL no sea <code>null</code> ni vacía (<code>isEmpty()</code>) y apila la nueva página con <code>top = new Node(url, top);</code>.",
+          prefix: "// Registrar nueva visita en BrowserHistory.java", suffix: "",
+          solution: ["public void visit(String url) {", "  if (url == null || url.isEmpty()) {", "    return;", "  }", "  top = new Node(url, top);", "}"],
+          traps: [],
+          hints: [
+            "Importante el cortocircuito ||: comprueba SIEMPRE url == null ANTES de url.isEmpty().",
+            "Tras la guarda, apila en una línea con top = new Node(url, top);."
+          ],
+          profKey: "El orden en (url == null || url.isEmpty()) es clave de examen: si pones url.isEmpty() primero y llega null, Java lanza NullPointerException.",
+          errorDefault: "Comprueba if (url == null || url.isEmpty()) { return; } antes de ejecutar top = new Node(url, top);.",
+          viz: { type: "linked-stack", caption: 'visit("campus.edu") apila en top', ptr: "top", nodes: ['"campus.edu"', '"google.com"'], highlightIndex: 0, note: "La nueva URL pasa a ser la página actual en la cima de la pila." }
+        },
+        {
+          id: "sim-m2", tab: "simulacro", diff: "medio", block: "Bloque A · BrowserHistory.java",
+          title: "Método currentPage() en BrowserHistory",
+          desc: "Devuelve la URL de la página actual sin eliminarla del historial, o <code>null</code> si el historial está vacío.",
+          prefix: "// Página actual (equivalente a peek)", suffix: "",
+          solution: ["public String currentPage() {", "  if (top == null) {", "    return null;", "  }", "  return top.url;", "}"],
+          traps: [],
+          hints: [
+            "Comprueba if (top == null) para devolver null de forma segura.",
+            "Recuerda que el campo del nodo en BrowserHistory se llama url (top.url)."
+          ],
+          profKey: "currentPage() es un peek() contextualizado al problema del navegador: accede directo a top.url sin modificar top.",
+          errorDefault: "Verifica if (top == null) { return null; } y luego devuelve top.url;.",
+          viz: { type: "linked-stack", caption: 'currentPage() → "campus.edu"', ptr: "top", nodes: ['"campus.edu"', '"docs.java"'], highlightIndex: 0, note: "Lee top.url sin tocar ningún puntero." }
+        },
+        {
+          id: "sim-m3", tab: "simulacro", diff: "medio", block: "Bloque B · PilaEstatica.java",
+          title: "Método cima() throws Exception del Manual",
+          desc: "Devuelve el entero de la cima de <code>pila</code> o lanza <code>Exception(\"Empty stack!\")</code> si <code>tope < 0</code>.",
+          prefix: "// Consultar cima en PilaEstatica.java", suffix: "",
+          solution: ["public int cima() throws Exception {", "  if (tope < 0) {", '    throw new Exception("Empty stack!");', "  }", "  return pila[tope];", "}"],
+          traps: [],
+          hints: [
+            "La firma debe declarar throws Exception porque lanzamos una excepción comprobada.",
+            'Si tope < 0 lanza throw new Exception("Empty stack!");; si no, devuelve pila[tope].'
+          ],
+          profKey: "Diferencia de examen: throws (en la firma) avisa que el método puede fallar; throw new Exception(...) (dentro) lanza realmente la excepción.",
+          errorDefault: 'Declara throws Exception, lanza "Empty stack!" si tope < 0 y devuelve pila[tope].',
+          viz: { type: "static-stack", caption: "cima() devuelve pila[2] = 40", cells: [15, 25, 40, null], tope: 2, note: "tope sigue valiendo 2: cima() solo consulta, no desapila." }
+        },
+        {
+          id: "sim-m4", tab: "simulacro", diff: "medio", block: "Bloque B · PilaEstatica.java",
+          title: "Método apilar(int valor) throws Exception",
+          desc: "Comprueba desbordamiento (<code>tope >= pila.length - 1</code>), lanza <code>\"Full stack!\"</code> si está llena, incrementa <code>tope++</code> y guarda <code>valor</code>.",
+          prefix: "// Push estático del manual", suffix: "}",
+          solution: ["public void apilar(int valor) throws Exception {", "  if (tope >= pila.length - 1) {", '    throw new Exception("Full stack!");', "  }", "  tope++;", "  pila[tope] = valor;"],
+          traps: [],
+          hints: [
+            "El último índice válido de un array es pila.length - 1.",
+            "Primero incrementa tope++ y DESPUÉS escribe en pila[tope] = valor;."
+          ],
+          profKey: "Como tope arranca en -1, en apilar() SIEMPRE se hace primero tope++ y luego pila[tope] = valor;. Si lo inviertes, intentarás escribir en pila[-1] (ArrayIndexOutOfBoundsException).",
+          errorDefault: 'Comprueba if (tope >= pila.length - 1) para lanzar "Full stack!", luego haz tope++ y después pila[tope] = valor;.',
+          viz: { type: "static-stack", caption: "apilar(99) · tope avanza de 1 a 2", cells: [10, 20, 99, null], tope: 2, note: "pila.length = 4. Todavía queda 1 hueco libre en el índice 3." }
+        },
+        {
+          id: "sim-m5", tab: "simulacro", diff: "medio", block: "Bloque D · Estilo StringWordList",
+          title: "Contar URLs de longitud exacta: urlsOfLength(int length)",
+          desc: "Recorre <code>BrowserHistory</code> con <code>current</code> y cuenta cuántas URLs tienen exactamente <code>length</code> caracteres.",
+          prefix: "public int urlsOfLength(int length) {", suffix: "  return count;\n}",
+          solution: ["  int count = 0;", "  Node current = top;", "  while (current != null) {", "    if (current.url.length() == length) count++;", "    current = current.next;", "  }"],
+          traps: [],
+          hints: [
+            "Inicializa count = 0 y Node current = top; antes del while.",
+            "En un String la longitud se obtiene con el método .length() (con paréntesis), no .length."
+          ],
+          profKey: "Clásico detalle de examen estilo StringWordList: los arrays usan .length (atributo) mientras que String usa .length() (método).",
+          errorDefault: "Inicializa count y current, comprueba current.url.length() == length dentro del while y avanza current.",
+          viz: { type: "linked-stack", caption: "urlsOfLength(6) → 2 coincidencias", ptr: "current", nodes: ['"uca.es"', '"git.io"', '"java.com"'], highlightIndex: 0, note: '"uca.es" y "git.io" tienen longitud 6; se recorre sin alterar top.' }
+        },
+
+        // --- SIMULACRO · DIFÍCIL (5 · 7-10 huecos + 2 trampas) ---
+        {
+          id: "sim-d1", tab: "simulacro", diff: "dificil", block: "Bloque A · BrowserHistory.java",
+          title: "Método back() completo en BrowserHistory",
+          desc: "Desapila la página actual moviendo <code>top = top.next;</code> y devuelve la URL extraída (o <code>null</code> si está vacía).",
+          prefix: "// Retroceder en BrowserHistory.java", suffix: "",
+          solution: ["public String back() {", "  if (top == null) {", "    return null;", "  }", "  String previous = top.url;", "  top = top.next;", "  return previous;", "}"],
+          traps: [
+            { code: "  top.url = null;", reason: "¡Línea trampa! Borrar solo top.url dejaría el nodo roto en la cima; hay que avanzar el puntero con top = top.next;." },
+            { code: "  return top.url;", reason: "¡Línea trampa! Tras hacer top = top.next;, top puede ser null o apuntar a la página siguiente, no a la desapilada." }
+          ],
+          hints: [
+            "Primero comprueba if (top == null) { return null; }.",
+            "Guarda top.url en previous ANTES de hacer top = top.next; y devuelve previous."
+          ],
+          profKey: "En BrowserHistory.back(), guardar String previous = top.url; antes de reasignar top es imprescindible para poder devolver la página cerrada.",
+          errorDefault: "Verifica top == null, guarda previous = top.url, mueve top = top.next y devuelve previous.",
+          viz: { type: "linked-stack", caption: 'back() devuelve "wiki.org" y retrocede top', ptr: "top", nodes: ['"campus.edu"', '"google.es"'], highlightIndex: 0, note: 'La página actual vuelve a ser "campus.edu".' }
+        },
+        {
+          id: "sim-d2", tab: "simulacro", diff: "dificil", block: "Bloque A · BrowserHistory.java",
+          title: "Método historySize() sin destruir el historial",
+          desc: "Calcula el número total de páginas guardadas en <code>BrowserHistory</code> recorriendo con un puntero auxiliar <code>current</code>.",
+          prefix: "// Contar páginas en BrowserHistory.java", suffix: "",
+          solution: ["public int historySize() {", "  int count = 0;", "  Node current = top;", "  while (current != null) {", "    count++;", "    current = current.next;", "  }", "  return count;", "}"],
+          traps: [
+            { code: "    top = top.next;", reason: "¡Línea trampa! Si avanzas top en lugar de current, después de llamar a historySize() tu historial quedará vacío." },
+            { code: "  while (current.next != null) {", reason: "¡Línea trampa! Con current.next != null dejarías sin contar el último nodo y lanzarías NullPointerException si la pila está vacía." }
+          ],
+          hints: [
+            "Usa Node current = top; y la condición while (current != null).",
+            "Avanza siempre con current = current.next; para mantener top intacto."
+          ],
+          profKey: "Un error típico en examen es usar while (current.next != null) al contar: falla tanto con la pila vacía (NPE) como contando 1 de menos.",
+          errorDefault: "Declara count = 0 y Node current = top;, recorre con while (current != null) y avanza current = current.next;.",
+          viz: { type: "linked-stack", caption: "historySize() → 3 páginas", ptr: "top", nodes: ['"p3"', '"p2"', '"p1"'], highlightIndex: 2, note: 'current llega hasta null; top permanece en "p3".' }
+        },
+        {
+          id: "sim-d3", tab: "simulacro", diff: "dificil", block: "Bloque B · PilaEstatica.java",
+          title: "Método desapilar() throws Exception del Manual",
+          desc: "Implementa <code>desapilar()</code> exactamente como en el manual: lanza <code>\"Empty stack!\"</code> si <code>tope < 0</code>, guarda <code>pila[tope]</code>, hace <code>tope--</code> y retorna <code>valor</code>.",
+          prefix: "// Pop estático del manual", suffix: "",
+          solution: ["public int desapilar() throws Exception {", "  if (tope < 0) {", '    throw new Exception("Empty stack!");', "  }", "  int valor = pila[tope];", "  tope--;", "  return valor;", "}"],
+          traps: [
+            { code: "  if (tope <= 0) {", reason: "¡Línea trampa! Si pones tope <= 0, no podrás desapilar el último elemento que está en el índice 0." },
+            { code: "  return pila[tope];", reason: "¡Línea trampa! Si haces tope-- y luego return pila[tope]; devolverás el elemento incorrecto (o lanzarás error en índice -1)." }
+          ],
+          hints: [
+            "Recuerda el orden inverso a apilar(): primero lee int valor = pila[tope]; y DESPUÉS decrementa tope--;.",
+            "La condición de pila vacía es estrictamente tope < 0 (índice 0 SÍ tiene dato)."
+          ],
+          profKey: "En PilaEstatica: apilar() primero incrementa (tope++) y luego escribe; desapilar() primero lee (valor = pila[tope]) y luego decrementa (tope--).",
+          errorDefault: 'Recuerda que en desapilar() del manual debes lanzar throw new Exception("Empty stack!"); si tope < 0, guardar pila[tope], hacer tope-- y devolver valor.',
+          viz: { type: "static-stack", caption: "desapilar() devuelve 40 y tope baja a 1", cells: [15, 25, null, null], tope: 1, note: "Se extrajo pila[2] = 40 y ahora la cima vuelve a ser pila[1] = 25." }
+        },
+        {
+          id: "sim-d4", tab: "simulacro", diff: "dificil", block: "Bloque C · Cola Dinámica",
+          title: "Método encolar(int dato) del Manual",
+          desc: "Inserta un nodo al final de la cola dinámica actualizando <code>primerElemento</code> y <code>ultimoElemento</code> en ambos casos (vacía y no vacía).",
+          prefix: "// ColaDinamica del manual", suffix: "}",
+          solution: ["public void encolar(int dato) {", "  Nodo nuevo = new Nodo(dato);", "  if (primerElemento == null) {", "    primerElemento = nuevo;", "    ultimoElemento = nuevo;", "  } else {", "    ultimoElemento.siguiente = nuevo;", "    ultimoElemento = nuevo;", "  }"],
+          traps: [
+            { code: "    primerElemento.siguiente = nuevo;", reason: "¡Línea trampa! Los nuevos nodos en una cola siempre se enganchan detrás de ultimoElemento.siguiente, nunca de primerElemento." },
+            { code: "    nuevo.siguiente = ultimoElemento;", reason: "¡Línea trampa! Eso invertiría el enlace. Debe ser ultimoElemento.siguiente = nuevo;." }
+          ],
+          hints: [
+            "Si primerElemento == null, la cola está vacía y tanto primerElemento como ultimoElemento pasan a ser nuevo.",
+            "En el else, enlaza ultimoElemento.siguiente = nuevo; y luego actualiza ultimoElemento = nuevo;."
+          ],
+          profKey: "Fíjate en la simetría: cuando la cola está vacía se inicializan ambos punteros; cuando ya tiene nodos, solo se actualiza ultimoElemento.",
+          errorDefault: "Crea Nodo nuevo, comprueba primerElemento == null para asignar ambos punteros, y en el else actualiza ultimoElemento.siguiente y ultimoElemento.",
+          viz: { type: "linked-queue", caption: "encolar(30) añade tras ultimoElemento", frontLabel: "primerElemento", rearLabel: "ultimoElemento", nodes: ["10", "20", "30"], highlightIndex: 2, note: "El nodo 30 pasa a ser el nuevo ultimoElemento." }
+        },
+        {
+          id: "sim-d5", tab: "simulacro", diff: "dificil", block: "Bloque C · Cola Dinámica",
+          title: "Método desencolar() del Manual (caso cola vacía)",
+          desc: "Extrae <code>primerElemento</code> y maneja el caso crítico en que la cola queda vacía poniendo también <code>ultimoElemento = null</code>.",
+          prefix: "// Extracción en ColaDinamica", suffix: "}",
+          solution: ["public int desencolar() throws Exception {", "  if (primerElemento == null) {", '    throw new Exception("Empty queue!");', "  }", "  int dato = primerElemento.dato;", "  primerElemento = primerElemento.siguiente;", "  if (primerElemento == null) {", "    ultimoElemento = null;", "  }", "  return dato;"],
+          traps: [
+            { code: "  int dato = ultimoElemento.dato;", reason: "¡Línea trampa! En una cola FIFO se desencola por primerElemento, no por ultimoElemento." },
+            { code: "  ultimoElemento = ultimoElemento.siguiente;", reason: "¡Línea trampa! ultimoElemento.siguiente siempre es null; solo se pone a null cuando primerElemento queda vacío." }
+          ],
+          hints: [
+            'Si primerElemento == null al entrar, lanza la excepción "Empty queue!".',
+            "Tras avanzar primerElemento = primerElemento.siguiente;, comprueba si quedó null para limpiar ultimoElemento = null;."
+          ],
+          profKey: "Pregunta estrella de examen: ¿qué ocurre si olvidas ultimoElemento = null al sacar el último nodo? Quedará una referencia colgada al nodo eliminado.",
+          errorDefault: "Lanza excepción si primerElemento == null, guarda el dato, avanza primerElemento y pon ultimoElemento = null si se vació.",
+          viz: { type: "linked-queue", caption: "desencolar() extrae 10; si se vacía, ambos → null", frontLabel: "primerElemento", rearLabel: "ultimoElemento", nodes: ["20", "30"], highlightIndex: 0, note: "Al sacar el último nodo restante, tanto primerElemento como ultimoElemento pasan a null." }
+        },
+
+        // --- SIMULACRO · MUY DIFÍCIL (5 · 11-15 huecos + 3 trampas) ---
+        {
+          id: "sim-vd1", tab: "simulacro", diff: "muy_dificil", block: "Bloque A · BrowserHistory.java",
+          title: "Modo Examen: printHistory() sin destruir el historial",
+          desc: "Imprime todas las URLs numeradas desde la más reciente usando <code>Node current = top;</code>, o <code>\"Empty history\"</code> si está vacío.",
+          prefix: "// Recorrido de impresión en BrowserHistory.java", suffix: "",
+          solution: ["public void printHistory() {", "  if (top == null) {", '    System.out.println("Empty history");', "    return;", "  }", "  Node current = top;", "  int index = 1;", "  while (current != null) {", '    System.out.println(index + ". " + current.url);', "    index++;", "    current = current.next;", "  }", "}"],
+          traps: [
+            { code: '    System.out.println(index + ". " + back());', reason: "¡Línea trampa! Llamar a back() dentro de printHistory() vaciaría todo el historial mientras lo imprime." },
+            { code: "    top = top.next;", reason: "¡Línea trampa! Nunca avances top en un método de lectura; avanza current = current.next;." },
+            { code: "  int index = 0;", reason: "¡Línea trampa! La lista numerada para el usuario empieza en 1 (int index = 1;)." }
+          ],
+          hints: [
+            'Si top == null, imprime "Empty history" y haz return; inmediatamente.',
+            "Usa Node current = top; e int index = 1; para recorrer e imprimir cada current.url sin tocar top."
+          ],
+          profKey: "El profesor penaliza gravemente destruir la pila en un método printHistory(): prohibido llamar a back()/pop() o modificar top.",
+          errorDefault: "Comprueba top == null con return;, declara current = top e index = 1, imprime current.url, sube index++ y avanza current.",
+          viz: { type: "linked-stack", caption: "printHistory() mantiene top intacto", ptr: "top", nodes: ['"1. uca.es"', '"2. docs.java"', '"3. google.es"'], highlightIndex: 0, note: "Se imprimen en orden de visita más reciente sin desapilar ningún nodo." }
+        },
+        {
+          id: "sim-vd2", tab: "simulacro", diff: "muy_dificil", block: "Bloque C · Cola Estática",
+          title: "Modo Examen: desencolar() en Cola Estática con desplazamiento",
+          desc: "Extrae <code>cola[0]</code>, desplaza todos los elementos una posición a la izquierda y decrementa <code>fin</code>.",
+          prefix: "// ColaEstatica sobre int[] cola y contador fin", suffix: "",
+          solution: ["public int desencolar() throws Exception {", "  if (fin == 0) {", '    throw new Exception("Empty queue!");', "  }", "  int valor = cola[0];", "  for (int i = 0; i < fin - 1; i++) {", "    cola[i] = cola[i + 1];", "  }", "  fin--;", "  return valor;", "}"],
+          traps: [
+            { code: "  for (int i = 0; i < fin; i++) {", reason: "¡Línea trampa! Si i llega a fin - 1 con cola[i + 1] y la cola está llena, cola[fin] lanzará ArrayIndexOutOfBoundsException." },
+            { code: "    cola[i + 1] = cola[i];", reason: "¡Línea trampa! Copiar hacia la derecha sobrescribiría todo el array con el mismo valor cola[0]. El desplazamiento es a la izquierda: cola[i] = cola[i + 1];." },
+            { code: "  int valor = cola[fin - 1];", reason: "¡Línea trampa! cola[fin - 1] es el último elemento (pila), no el primero de la cola (cola[0])." }
+          ],
+          hints: [
+            "Guarda int valor = cola[0]; antes de empezar a desplazar el array.",
+            "El bucle llega solo hasta i < fin - 1 haciendo cola[i] = cola[i + 1]; y luego se hace fin--;."
+          ],
+          profKey: "En una cola estática con desplazamiento a la izquierda, el límite del for es i < fin - 1 para que cola[i + 1] nunca se salga del rango válido.",
+          errorDefault: "Valida fin == 0, guarda cola[0], desplaza con i < fin - 1 haciendo cola[i] = cola[i + 1];, decrementa fin-- y devuelve valor.",
+          viz: { type: "static-queue", caption: "Desplazamiento a la izquierda tras extraer cola[0]", cells: [20, 30, 40, null], fin: 3, note: "Se extrajo 10; 20→[0], 30→[1], 40→[2] y fin baja de 4 a 3." }
+        },
+        {
+          id: "sim-vd3", tab: "simulacro", diff: "muy_dificil", block: "Bloque D · Estilo StringWordList",
+          title: "Modo Examen: toString() estilo StringWordList",
+          desc: "Devuelve <code>\"empty\"</code> si <code>top == null</code>; en caso contrario usa <code>StringBuilder</code> separando URLs por un espacio sin dejar espacio extra al final.",
+          prefix: "// Estilo exacto StringWordList del profesor", suffix: "",
+          solution: ["public String toString() {", "  if (top == null) {", '    return "empty";', "  }", "  StringBuilder sb = new StringBuilder();", "  Node current = top;", "  while (current != null) {", "    sb.append(current.url);", "    if (current.next != null) {", '      sb.append(" ");', "    }", "    current = current.next;", "  }", "  return sb.toString();", "}"],
+          traps: [
+            { code: "    if (current != null) {", reason: "¡Línea trampa! Esa condición siempre es verdadera dentro del while y dejaría un espacio en blanco sobrante al final." },
+            { code: '  return "";', reason: '¡Línea trampa! En el estilo del profesor se exige devolver exactamente "empty" cuando top == null.' },
+            { code: "    sb.append(top.url);", reason: "¡Línea trampa! Añadir top.url en lugar de current.url repetiría siempre la primera URL." }
+          ],
+          hints: [
+            'Caso base exacto: si top == null devuelve "empty".',
+            'Dentro del while añade current.url y, SOLO si current.next != null, añade un espacio " ".'
+          ],
+          profKey: 'Los tests automáticos del profesor fallan por un solo espacio sobrante al final. Usar if (current.next != null) sb.append(" "); te asegura pasar el test a la primera.',
+          errorDefault: 'Comprueba top == null para devolver "empty", usa StringBuilder y agrega " " solo si current.next != null.',
+          viz: { type: "linked-stack", caption: 'Salida exacta: "uca.es google.es github.com"', ptr: "top", nodes: ['"uca.es"', '"google.es"', '"github.com"'], highlightIndex: 2, note: 'Sin espacio final tras "github.com" gracias a if (current.next != null).' }
+        },
+        {
+          id: "sim-vd4", tab: "simulacro", diff: "muy_dificil", block: "Bloque D · equals() vs ==",
+          title: "Modo Examen: removeOccurrences(String target)",
+          desc: "Elimina todas las apariciones de <code>target</code> en la pila enlazada usando <code>.equals()</code> (tratando primero las coincidencias en <code>top</code> y luego el resto).",
+          prefix: "// Borrado múltiple estilo StringWordList", suffix: "",
+          solution: ["public void removeOccurrences(String target) {", "  if (target == null) return;", "  while (top != null && top.url.equals(target)) {", "    top = top.next;", "  }", "  Node current = top;", "  while (current != null && current.next != null) {", "    if (current.next.url.equals(target)) {", "      current.next = current.next.next;", "    } else {", "      current = current.next;", "    }", "  }", "}"],
+          traps: [
+            { code: "  while (top != null && top.url == target) {", reason: "¡Línea trampa! Comparar String con == falla con cadenas creadas dinámicamente. Usa siempre .equals(target)." },
+            { code: "    if (current.next.url == target) {", reason: "¡Línea trampa! Debes usar .equals(target), nunca ==, para comparar textos en Java." },
+            { code: "  if (top != null && top.url.equals(target)) {", reason: "¡Línea trampa! Con un simple if, si las dos primeras URLs coinciden con target, la segunda no se borraría. Necesitas un while." }
+          ],
+          hints: [
+            "Primero limpia todos los nodos iniciales que coincidan usando un while (top != null && top.url.equals(target)).",
+            "Después recorre mirando hacia adelante (current.next): si borras NO avances current, porque el nuevo current.next también podría coincidir."
+          ],
+          profKey: "Doble truco de matrícula: 1) usa while (no if) para limpiar la cabeza, 2) usa else { current = current.next; } para no saltarte duplicados consecutivos.",
+          errorDefault: "Valida target == null, limpia la cima con while y .equals(), y en el resto avanza current solo en el else.",
+          viz: { type: "linked-stack", caption: 'removeOccurrences("ads.com") puentea nodos', ptr: "top", nodes: ['"uca.es"', '"docs.java"'], highlightIndex: 0, note: 'Todos los nodos "ads.com" se saltaron con current.next = current.next.next.' }
+        },
+        {
+          id: "sim-vd5", tab: "simulacro", diff: "muy_dificil", block: "Bloque D · java.util Stack & Queue",
+          title: "Modo Examen: Traza con Stack<Integer> y Queue<Integer>",
+          desc: "Ordena este <code>main</code> de examen que combina <code>Stack&lt;Integer&gt;</code> (<code>push/pop</code>) y <code>Queue&lt;Integer&gt;</code> con <code>LinkedList</code> (<code>add/poll/peek</code>) para transferir e imprimir el resultado.",
+          prefix: "import java.util.*;\npublic class TrazaExamen {", suffix: "}",
+          solution: ["  public static void main(String[] args) {", "    Stack<Integer> pila = new Stack<Integer>();", "    Queue<Integer> cola = new LinkedList<Integer>();", "    pila.push(10);", "    pila.push(20);", "    pila.push(30);", "    while (!pila.isEmpty()) {", "      cola.add(pila.pop());", "    }", "    int primero = cola.poll();", "    int siguiente = cola.peek();", '    System.out.println(primero + "-" + siguiente);', "  }"],
+          traps: [
+            { code: "    Queue<Integer> cola = new Queue<Integer>();", reason: "¡Línea trampa! Queue es una INTERFAZ en Java y no puede instanciarse directamente con new Queue(). Usa new LinkedList<Integer>()." },
+            { code: "      cola.push(pila.pop());", reason: "¡Línea trampa! Queue no tiene método push(); para encolar en Queue se usa add() u offer()." },
+            { code: "    int primero = cola.pop();", reason: "¡Línea trampa! En Queue se desencola con poll() o remove(), no con pop()." }
+          ],
+          hints: [
+            "Queue es una interfaz: se instancia con new LinkedList<Integer>() y se inserta con add().",
+            "Al pasar 10, 20, 30 de pila (LIFO) a cola (FIFO) salen 30, 20, 10: poll() saca 30 y peek() consulta 20."
+          ],
+          profKey: "Pregunta fija de tipo test y traza: Queue<Integer> es interfaz (new LinkedList<>()), inserta con add/offer, saca con poll y consulta con peek. Salida: 30-20.",
+          errorDefault: "Instancia Stack y Queue (con LinkedList), apila 10, 20, 30, pasa todo con cola.add(pila.pop()), luego haz poll(), peek() e imprime.",
+          viz: { type: "java-util-trace", caption: "Traza completa Stack → Queue", stackSteps: ["push(10, 20, 30)", "pop() → 30, 20, 10"], queueSteps: ["cola: [30, 20, 10]", "poll() → 30 · peek() → 20"], output: "30-20", note: "Pasar de Stack a Queue invierte el orden inicial (10,20,30 → 30,20,10)." }
+        }
+      ];
+
+      /* =====================================================================
+         ESTADO PERSISTENTE EN localStorage Y UTILIDADES
+         ===================================================================== */
+      const STORE = "java_puzle_pilas_colas_v1";
+      const FSTORE = "java_puzle_font_v1";
+      const MAX_LIVES = 5;
+      const DIFFS = [
+        { key: "facil", label: "🟢 Fácil", pts: 100 },
+        { key: "medio", label: "🟡 Medio", pts: 150 },
+        { key: "dificil", label: "🟠 Difícil", pts: 250 },
+        { key: "muy_dificil", label: "🔴 Muy Difícil", pts: 400 }
+      ];
+
+      const $ = id => document.getElementById(id);
+      const defaultState = () => ({
+        tab: "base", diffByTab: { base: "facil", simulacro: "facil" },
+        lives: MAX_LIVES, score: 0, streak: 0, maxStreak: 0,
+        totalAttempts: 0, totalCorrect: 0, solved: {}, fails: {}, decks: {}, font: "md"
+      });
+
+      let state = (() => {
+        const s = defaultState();
+        try {
+          const raw = localStorage.getItem(STORE);
+          if (raw) {
+            const p = JSON.parse(raw);
+            Object.assign(s, p);
+            s.diffByTab = Object.assign({ base: "facil", simulacro: "facil" }, p.diffByTab || {});
+            s.solved = p.solved || {}; s.fails = p.fails || {}; s.decks = p.decks || {};
+          }
+          const f = localStorage.getItem(FSTORE);
+          if (["sm", "md", "lg", "xl"].includes(f)) s.font = f;
+        } catch (_) {}
+        return s;
+      })();
+
+      let session = { puzzleId: null, bankPieces: [], slots: [], hintsUsed: 0, wrongSlots: {}, okSlots: {}, feedback: null };
+
+      const saveState = () => {
+        try {
+          localStorage.setItem(STORE, JSON.stringify(state));
+          localStorage.setItem(FSTORE, state.font);
+        } catch (_) {}
+      };
+
+      const shuffle = arr => {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      };
+
+      const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+      /* Resaltado de sintaxis Java en una sola pasada (sin librerías externas) */
+      const hlJava = code => {
+        const re = /(\/\/[^\n]*|&quot;(?:\\.|[^&]|&(?!quot;))*&quot;|\b(?:public|private|static|class|void|return|if|else|while|for|new|null|throws|throw|boolean|int|true|false|this|import|final)\b|\b(?:String|Node|Nodo|Exception|StringBuilder|Stack|Queue|LinkedList|Integer|BrowserHistory|PilaEstatica|StringStack|StringQueue|ColaDinamica|ColaEstatica|System|TrazaExamen)\b|\b\d+\b)/g;
+        return esc(code).replace(re, m => {
+          if (m.startsWith("//")) return `<span class="tc">${m}</span>`;
+          if (m.startsWith("&quot;")) return `<span class="ts">${m}</span>`;
+          if (/^\d+$/.test(m)) return `<span class="tn">${m}</span>`;
+          if (/^(String|Node|Nodo|Exception|StringBuilder|Stack|Queue|LinkedList|Integer|BrowserHistory|PilaEstatica|StringStack|StringQueue|ColaDinamica|ColaEstatica|System|TrazaExamen)$/.test(m)) return `<span class="tt">${m}</span>`;
+          return `<span class="tk">${m}</span>`;
+        });
+      };
+
+      const byTabDiff = (tab, diff) => PUZZLES.filter(p => p.tab === tab && p.diff === diff);
+      const byId = id => PUZZLES.find(p => p.id === id);
+
+      /* =====================================================================
+         MAZOS ALEATORIOS SIN REPETICIONES POR PESTAÑA Y SUBNIVEL
+         ===================================================================== */
+      const ensureDeck = (tab, diff) => {
+        const key = `${tab}:${diff}`;
+        const ids = byTabDiff(tab, diff).map(p => p.id);
+        let d = state.decks[key];
+        if (!d || !Array.isArray(d.order) || d.order.length !== ids.length || d.order.some(id => !ids.includes(id))) {
+          const pending = shuffle(ids.filter(id => !state.solved[id]));
+          const done = shuffle(ids.filter(id => !!state.solved[id]));
+          d = { order: pending.concat(done), index: 0 };
+          state.decks[key] = d;
+          saveState();
+        }
+        if (d.index < 0 || d.index >= d.order.length) d.index = 0;
+        return d;
+      };
+
+      const reshuffleDeck = (tab, diff) => {
+        state.decks[`${tab}:${diff}`] = { order: shuffle(byTabDiff(tab, diff).map(p => p.id)), index: 0 };
+        saveState();
+        loadCurrent(true);
+      };
+
+      const currentPuzzle = () => {
+        const tab = state.tab === "progreso" ? "base" : state.tab;
+        const d = ensureDeck(tab, state.diffByTab[tab] || "facil");
+        return byId(d.order[d.index]);
+      };
+
+      const initSession = p => {
+        const pieces = [
+          ...p.solution.map((code, i) => ({ uid: `s-${i}`, code, isTrap: false, reason: "" })),
+          ...p.traps.map((t, i) => ({ uid: `t-${i}`, code: t.code, isTrap: true, reason: t.reason }))
+        ];
+        session = {
+          puzzleId: p.id, bankPieces: shuffle(pieces),
+          slots: Array(p.solution.length).fill(null),
+          hintsUsed: 0, wrongSlots: {}, okSlots: {}, feedback: null
+        };
+      };
+
+      const loadCurrent = force => {
+        const p = currentPuzzle();
+        if (!p) return;
+        if (force || session.puzzleId !== p.id) initSession(p);
+        renderAll();
+      };
+
+      const jumpToPuzzle = id => {
+        const p = byId(id);
+        if (!p) return;
+        state.tab = p.tab;
+        state.diffByTab[p.tab] = p.diff;
+        const d = ensureDeck(p.tab, p.diff);
+        const idx = d.order.indexOf(p.id);
+        if (idx !== -1) d.index = idx;
+        saveState();
+        initSession(p);
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      const advanceDeck = delta => {
+        const d = ensureDeck(state.tab, state.diffByTab[state.tab]);
+        const n = d.order.length;
+        if (delta > 0) {
+          let next = -1;
+          for (let step = 1; step <= n; step++) {
+            const c = (d.index + step) % n;
+            if (!state.solved[d.order[c]]) { next = c; break; }
+          }
+          d.index = next !== -1 ? next : (d.index + 1) % n;
+        } else {
+          d.index = (d.index - 1 + n) % n;
+        }
+        saveState();
+        loadCurrent(true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      /* =====================================================================
+         MECÁNICA TÁCTIL (TAP-TO-PLACE, DEVOLVER Y REORDENAR ▲ / ▼)
+         ===================================================================== */
+      const pieceByUid = uid => session.bankPieces.find(p => p.uid === uid);
+
+      const resetCheckFlags = () => {
+        session.wrongSlots = {};
+        session.okSlots = {};
+        if (session.feedback && session.feedback.type === "error") session.feedback = null;
+      };
+
+      const placeFromBank = uid => {
+        const i = session.slots.indexOf(null);
+        if (i === -1) return;
+        session.slots[i] = uid;
+        resetCheckFlags();
+        renderGame();
+      };
+
+      const returnToBank = idx => {
+        if (session.slots[idx] === null) return;
+        session.slots[idx] = null;
+        resetCheckFlags();
+        renderGame();
+      };
+
+      const moveSlot = (idx, dir) => {
+        const t = idx + dir;
+        if (t < 0 || t >= session.slots.length) return;
+        [session.slots[idx], session.slots[t]] = [session.slots[t], session.slots[idx]];
+        resetCheckFlags();
+        renderGame();
+      };
+
+      /* =====================================================================
+         COMPROBACIÓN DE CÓDIGO (RUN), VIDAS Y DIAGNÓSTICO DE ERRORES
+         ===================================================================== */
+      const checkCode = () => {
+        const p = currentPuzzle();
+        if (!p) return;
+        if (state.lives <= 0) { openOutOfLivesModal(); return; }
+
+        const empty = session.slots.filter(s => s === null).length;
+        if (empty > 0) {
+          session.feedback = {
+            type: "error",
+            title: "Faltan líneas por colocar",
+            text: `Te quedan <strong>${empty}</strong> hueco(s) libre(s). Toca las piezas del banco inferior antes de pulsar RUN.`
+          };
+          renderGame();
+          scrollToFb();
+          return;
+        }
+
+        state.totalAttempts++;
+        const wrong = {}, ok = {};
+        let firstTrap = null, firstWrong = -1;
+
+        p.solution.forEach((expected, i) => {
+          const piece = pieceByUid(session.slots[i]);
+          if (piece && !piece.isTrap && piece.code.trim() === expected.trim()) {
+            ok[i] = true;
+          } else {
+            wrong[i] = true;
+            if (firstWrong === -1) firstWrong = i;
+            if (piece && piece.isTrap && !firstTrap) firstTrap = { index: i, piece };
+          }
+        });
+
+        session.wrongSlots = wrong;
+        session.okSlots = ok;
+
+        if (firstWrong === -1) {
+          state.totalCorrect++;
+          state.streak++;
+          if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+          const dm = DIFFS.find(d => d.key === p.diff) || DIFFS[0];
+          const firstTime = !state.solved[p.id];
+          const earned = firstTime ? (dm.pts + Math.min(state.streak * 20, 120)) : 40;
+          state.score += earned;
+          state.solved[p.id] = true;
+          saveState();
+
+          session.feedback = {
+            type: "success",
+            title: `✅ ¡Compila y pasa los tests! (+${earned} pts)`,
+            text: firstTime
+              ? `Has clavado la lógica y el orden exacto. Racha actual: <strong>🔥 ${state.streak}</strong>.`
+              : `Reto repasado con éxito (+40 pts de práctica). Racha actual: <strong>🔥 ${state.streak}</strong>.`,
+            profKey: p.profKey,
+            viz: p.viz
+          };
+          renderAll();
+          scrollToFb();
+        } else {
+          state.lives = Math.max(0, state.lives - 1);
+          state.streak = 0;
+
+          let reason;
+          if (firstTrap) {
+            reason = `En la <strong>línea ${firstTrap.index + 1}</strong> has usado una pieza trampa: ${esc(firstTrap.piece.reason)}`;
+          } else {
+            const act = pieceByUid(session.slots[firstWrong]);
+            reason = `Error en la <strong>línea ${firstWrong + 1}</strong> (colocaste <code>${esc(act ? act.code.trim() : "")}</code>). ${esc(p.errorDefault)}`;
+          }
+
+          state.fails[p.id] = state.fails[p.id] || { count: 0, lastReason: "" };
+          state.fails[p.id].count++;
+          state.fails[p.id].lastReason = firstTrap ? firstTrap.piece.reason : p.errorDefault;
+          saveState();
+
+          session.feedback = {
+            type: "error",
+            title: `❌ Fallo de lógica (-1 ❤️ · Vidas: ${state.lives}/${MAX_LIVES})`,
+            text: reason
+          };
+          renderAll();
+          const lb = $("livesBar");
+          lb.classList.remove("shake"); void lb.offsetWidth; lb.classList.add("shake");
+          scrollToFb();
+          if (state.lives === 0) setTimeout(openOutOfLivesModal, 360);
+        }
+      };
+
+      const scrollToFb = () => setTimeout(() => {
+        const el = $("feedbackWrap");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 60);
+
+      /* =====================================================================
+         VISUALIZADOR ANIMADO DE NODOS ENLAZADOS / ARRAYS / TRAZAS
+         ===================================================================== */
+      const renderViz = viz => {
+        if (!viz) return "";
+        let inner = "";
+        if (viz.type === "linked-stack") {
+          inner = `<div class="vchain"><span class="vptr mono">${esc(viz.ptr || "top")} →</span>` +
+            (!viz.nodes.length
+              ? `<span class="vnull mono">null</span>`
+              : viz.nodes.map((v, i) => `<div class="vnode ${i === viz.highlightIndex ? "hl" : ""}" style="animation-delay:${i * 90}ms"><span class="vnd mono">${esc(v)}</span><span class="vnn mono">next</span></div><span class="varr">→</span>`).join("") + `<span class="vnull mono">null</span>`) +
+            `</div>`;
+        } else if (viz.type === "linked-queue") {
+          inner = `<div class="vchain"><span class="vptr mono">${esc(viz.frontLabel)} →</span>` +
+            (!viz.nodes.length
+              ? `<span class="vnull mono">null</span><span class="vptr rear mono">← ${esc(viz.rearLabel)}</span>`
+              : viz.nodes.map((v, i) => `<div class="vnode ${i === viz.highlightIndex ? "hl" : ""}" style="animation-delay:${i * 90}ms"><span class="vnd mono">${esc(v)}</span><span class="vnn mono">next</span></div>${i < viz.nodes.length - 1 ? '<span class="varr">→</span>' : ""}`).join("") + `<span class="vptr rear mono">← ${esc(viz.rearLabel)}</span><span class="varr">→</span><span class="vnull mono">null</span>`) +
+            `</div>`;
+        } else if (viz.type === "static-stack") {
+          inner = `<div class="varr-wrap">` +
+            (viz.tope < 0 ? `<div class="vcol"><span class="vtope mono">tope=-1</span><span class="vidx mono">vacía</span></div>` : "") +
+            viz.cells.map((v, i) => `<div class="vcol">${i === viz.tope ? '<span class="vtope mono">tope ↓</span>' : ""}<div class="vcell mono ${i === viz.tope ? "act" : (v === null ? "emp" : "")}" style="animation-delay:${i * 70}ms">${v === null ? "—" : esc(v)}</div><span class="vidx mono">[${i}]</span></div>`).join("") +
+            `</div>`;
+        } else if (viz.type === "static-queue") {
+          inner = `<div class="varr-wrap">` +
+            viz.cells.map((v, i) => `<div class="vcol">${i === 0 ? '<span class="vtope mono">frente ←</span>' : ""}<div class="vcell mono ${i === 0 ? "act" : (v === null ? "emp" : "")}" style="animation-delay:${i * 70}ms">${v === null ? "—" : esc(v)}</div><span class="vidx mono">[${i}]</span></div>`).join("") +
+            `<div class="vcol"><span class="vptr rear mono">fin=${viz.fin}</span></div></div>`;
+        } else if (viz.type === "java-util-trace") {
+          inner = `<div class="vchain" style="flex-direction:column;align-items:stretch;">
+            <div class="vnode"><span class="vnd mono">Stack: ${esc(viz.stackSteps.join(" | "))}</span></div>
+            <div class="vnode hl" style="animation-delay:110ms"><span class="vnd mono">Queue: ${esc(viz.queueSteps.join(" | "))}</span></div>
+            <div class="vptr mono" style="align-self:flex-start;">Consola → ${esc(viz.output)}</div>
+          </div>`;
+        }
+        return `<div class="viz"><div class="viz-c">✨ Simulación visual: ${esc(viz.caption)}</div>${inner}${viz.note ? `<div class="vnote">${esc(viz.note)}</div>` : ""}</div>`;
+      };
+
+      /* =====================================================================
+         RENDERIZADO DE CABECERA, JUEGO Y PROGRESO
+         ===================================================================== */
+      const applyFont = key => {
+        state.font = key;
+        document.documentElement.setAttribute("data-font", key);
+        document.querySelectorAll(".fbtn").forEach(b => b.classList.toggle("active", b.dataset.fontSet === key));
+        saveState();
+      };
+
+      const renderHeader = () => {
+        $("hudStreak").textContent = `🔥 ${state.streak}`;
+        $("hudScore").textContent = `⭐ ${state.score}`;
+        const lb = $("livesBar");
+        lb.innerHTML = Array.from({ length: MAX_LIVES }, (_, i) => i < state.lives ? "<span>❤️</span>" : '<span class="lost">❤️</span>').join("");
+        lb.classList.toggle("empty", state.lives === 0);
+        $("progBadge").textContent = `${Object.keys(state.solved).length}/${PUZZLES.length}`;
+        document.querySelectorAll(".tbtn").forEach(b => b.classList.toggle("active", b.dataset.tab === state.tab));
+      };
+
+      const renderGame = () => {
+        const tab = state.tab;
+        const diff = state.diffByTab[tab] || "facil";
+        const deck = ensureDeck(tab, diff);
+        const p = byId(deck.order[deck.index]);
+
+        $("diffGrid").innerHTML = DIFFS.map(d => {
+          const list = byTabDiff(tab, d.key);
+          const done = list.filter(x => !!state.solved[x.id]).length;
+          return `<button type="button" class="dpill ${d.key === diff ? "active" : ""}" data-diff="${d.key}"><span>${d.label}</span><span>${done}/${list.length}</span></button>`;
+        }).join("");
+
+        const inDiff = byTabDiff(tab, diff);
+        const solvedDiff = inDiff.filter(x => !!state.solved[x.id]).length;
+        $("deckCounter").textContent = `Reto ${deck.index + 1} de ${deck.order.length} · Orden aleatorio`;
+
+        const sw = $("seriesDoneWrap");
+        if (solvedDiff === inDiff.length && inDiff.length > 0) {
+          sw.classList.remove("hidden");
+          sw.innerHTML = `<div class="sbanner"><span>🏆 <strong>¡Serie completada!</strong> (${solvedDiff}/${inDiff.length})</span><button type="button" class="mbtn" id="btnReshuffle">🔀 Nueva serie aleatoria</button></div>`;
+          $("btnReshuffle").addEventListener("click", () => reshuffleDeck(tab, diff));
+        } else {
+          sw.classList.add("hidden"); sw.innerHTML = "";
+        }
+
+        $("puzzleMeta").innerHTML =
+          `<span class="tag">${esc(p.block)}</span><span class="tag">${p.solution.length} huecos</span>` +
+          (p.traps.length ? `<span class="tag trap">⚠️ +${p.traps.length} trampas</span>` : "") +
+          (state.solved[p.id] ? `<span class="tag ok">✓ Superado</span>` : "");
+
+        $("puzzleTitle").textContent = p.title;
+        $("puzzleDesc").innerHTML = p.desc;
+
+        const hb = $("hintsBox");
+        if (session.hintsUsed > 0) {
+          hb.classList.remove("hidden");
+          hb.innerHTML = p.hints.slice(0, session.hintsUsed).map((h, i) => `<div class="hint"><strong>💡 Pista ${i + 1}:</strong> ${esc(h)}</div>`).join("");
+        } else {
+          hb.classList.add("hidden"); hb.innerHTML = "";
+        }
+        const left = p.hints.length - session.hintsUsed;
+        $("btnHint").textContent = `💡 Pista (${left}/${p.hints.length})`;
+        $("btnHint").disabled = left <= 0;
+
+        const pref = $("codePrefix"), suf = $("codeSuffix");
+        pref.classList.toggle("hidden", !p.prefix); if (p.prefix) pref.innerHTML = hlJava(p.prefix);
+        suf.classList.toggle("hidden", !p.suffix); if (p.suffix) suf.innerHTML = hlJava(p.suffix);
+
+        const nextEmpty = session.slots.indexOf(null);
+        $("slotsList").innerHTML = session.slots.map((uid, idx) => {
+          const piece = uid ? pieceByUid(uid) : null;
+          const cls = ["slot", piece ? "filled" : "", !piece && idx === nextEmpty ? "target" : "", session.wrongSlots[idx] ? "err" : "", session.okSlots[idx] ? "good" : ""].join(" ");
+          if (!piece) {
+            return `<div class="${cls}"><div class="snum">${idx + 1}</div><div class="sbody"><span class="sph">${idx === nextEmpty ? "Toca una pieza abajo para colocar aquí..." : "Hueco libre"}</span></div></div>`;
+          }
+          return `<div class="${cls}">
+            <div class="snum">${idx + 1}</div>
+            <button type="button" class="sbody" data-remove-slot="${idx}" title="Toca para devolver al banco"><span class="scode mono">${hlJava(piece.code)}</span></button>
+            <div class="sctrl">
+              <button type="button" class="mvbtn" data-move-slot="${idx}" data-dir="-1" aria-label="Subir" ${idx === 0 ? "disabled" : ""}>▲</button>
+              <button type="button" class="mvbtn" data-move-slot="${idx}" data-dir="1" aria-label="Bajar" ${idx === session.slots.length - 1 ? "disabled" : ""}>▼</button>
+            </div>
+          </div>`;
+        }).join("");
+
+        const fbw = $("feedbackWrap");
+        if (session.feedback) {
+          const fb = session.feedback;
+          fbw.classList.remove("hidden");
+          fbw.innerHTML = `<div class="fb ${fb.type}">
+            <div class="fb-t">${fb.title}</div>
+            <p class="fb-txt">${fb.text}</p>
+            ${fb.viz ? renderViz(fb.viz) : ""}
+            ${fb.profKey ? `<div class="pkey"><div class="pkey-t">🎓 Clave de Examen del Profesor</div><div>${esc(fb.profKey)}</div></div>` : ""}
+            ${fb.type === "success" ? '<button type="button" class="bnext" id="btnNextOk">Siguiente Reto Aleatorio →</button>' : ""}
+          </div>`;
+          const btnNextOk = $("btnNextOk");
+          if (btnNextOk) btnNextOk.addEventListener("click", () => advanceDeck(1));
+        } else {
+          fbw.classList.add("hidden"); fbw.innerHTML = "";
+        }
+
+        const placed = new Set(session.slots.filter(Boolean));
+        const avail = session.bankPieces.filter(x => !placed.has(x.uid));
+        const freeSlots = session.slots.filter(s => s === null).length;
+        if (!avail.length) {
+          $("bankSub").textContent = "Todas las piezas colocadas";
+          $("bankList").innerHTML = '<div class="bempty">Toca cualquier línea arriba si quieres devolverla al banco.</div>';
+        } else {
+          $("bankSub").textContent = freeSlots > 0 ? `${avail.length} disponibles · ${freeSlots} hueco(s) libre(s)` : `${avail.length} pieza(s) sobrante(s) (posibles trampas)`;
+          $("bankList").innerHTML = avail.map(x => `<button type="button" class="bpiece mono" data-place-uid="${x.uid}"><span class="plus">+</span><span>${hlJava(x.code)}</span></button>`).join("");
+        }
+      };
+
+      const renderProgress = () => {
+        const baseL = PUZZLES.filter(p => p.tab === "base");
+        const simL = PUZZLES.filter(p => p.tab === "simulacro");
+        const baseOk = baseL.filter(p => !!state.solved[p.id]).length;
+        const simOk = simL.filter(p => !!state.solved[p.id]).length;
+        const acc = state.totalAttempts ? Math.round((state.totalCorrect / state.totalAttempts) * 100) : 0;
+        const bPct = Math.round((baseOk / baseL.length) * 100);
+        const sPct = Math.round((simOk / simL.length) * 100);
+
+        const diffBars = DIFFS.map(d => {
+          const all = PUZZLES.filter(p => p.diff === d.key);
+          const ok = all.filter(p => !!state.solved[p.id]).length;
+          const pct = Math.round((ok / all.length) * 100);
+          return `<div class="prow"><div class="phead"><span>${d.label}</span><span>${ok}/${all.length} (${pct}%)</span></div><div class="ptrack"><div class="pfill" style="width:${pct}%"></div></div></div>`;
+        }).join("");
+
+        const fails = Object.entries(state.fails)
+          .map(([id, info]) => ({ p: byId(id), info }))
+          .filter(x => x.p && x.info.count > 0)
+          .sort((a, b) => b.info.count - a.info.count)
+          .slice(0, 8);
+
+        const failsHtml = !fails.length
+          ? '<p class="pdesc" style="margin-top:8px;">Aún no tienes fallos registrados. ¡Sigue practicando y aquí verás los retos que más te convenga repasar!</p>'
+          : fails.map(x => `<div class="fitem"><div class="finfo"><div class="fname">${esc(x.p.title)}</div><div class="fmeta">${x.info.count} fallo(s) · ${esc(x.p.block)}</div></div><button type="button" class="bprac" data-jump-id="${x.p.id}">Repasar →</button></div>`).join("");
+
+        $("progressView").innerHTML = `
+          <div class="sgrid">
+            <div class="sbox"><span class="slbl">Retos Superados</span><span class="sval">${baseOk + simOk}/${PUZZLES.length}</span></div>
+            <div class="sbox"><span class="slbl">Precisión</span><span class="sval" style="color:var(--green)">${acc}%</span></div>
+            <div class="sbox"><span class="slbl">Racha Máxima</span><span class="sval" style="color:var(--amber)">🔥 ${state.maxStreak}</span></div>
+            <div class="sbox"><span class="slbl">Puntuación</span><span class="sval" style="color:var(--blue)">⭐ ${state.score}</span></div>
+          </div>
+          <article class="card" style="margin-top:12px;">
+            <h2 class="ptitle">Progreso por Pestaña</h2>
+            <div class="prow"><div class="phead"><span>📚 Base: Pilas y Colas</span><span>${baseOk}/${baseL.length} (${bPct}%)</span></div><div class="ptrack"><div class="pfill" style="width:${bPct}%"></div></div></div>
+            <div class="prow"><div class="phead"><span>🆕 Simulacro Real Profesor</span><span>${simOk}/${simL.length} (${sPct}%)</span></div><div class="ptrack"><div class="pfill g" style="width:${sPct}%"></div></div></div>
+          </article>
+          <article class="card" style="margin-top:12px;"><h2 class="ptitle">Progreso por Dificultad</h2>${diffBars}</article>
+          <article class="card" style="margin-top:12px;"><h2 class="ptitle">🎯 Fallos Frecuentes (Repaso Rápido)</h2>${failsHtml}</article>
+          <article class="card" style="margin-top:12px;">
+            <h2 class="ptitle">⚙️ Reiniciar Progreso</h2>
+            <p class="pdesc">Reinicia solo una pestaña o todo el historial globalmente.</p>
+            <div class="rgroup">
+              <button type="button" class="bdanger" data-reset="base">Reiniciar 📚 Base: Pilas y Colas</button>
+              <button type="button" class="bdanger" data-reset="simulacro">Reiniciar 🆕 Simulacro Real Profesor</button>
+              <button type="button" class="bdanger" data-reset="all">🗑️ Reiniciar TODO el progreso global</button>
+            </div>
+          </article>`;
+      };
+
+      const renderAll = () => {
+        renderHeader();
+        const isProg = state.tab === "progreso";
+        $("gameView").classList.toggle("hidden", isProg);
+        $("progressView").classList.toggle("hidden", !isProg);
+        if (isProg) {
+          renderProgress();
+        } else {
+          const cur = currentPuzzle();
+          if (cur && session.puzzleId !== cur.id) initSession(cur);
+          renderGame();
+        }
+      };
+
+      /* =====================================================================
+         MODALES (RECUPERAR 5 VIDAS Y CONFIRMACIÓN DE REINICIO)
+         ===================================================================== */
+      const closeModal = () => $("modalBackdrop").classList.remove("open");
+      const openModal = (title, body, actions, onBind) => {
+        $("modalTitle").textContent = title;
+        $("modalBody").innerHTML = body;
+        $("modalActions").innerHTML = actions;
+        $("modalBackdrop").classList.add("open");
+        if (onBind) onBind($("modalActions"));
+      };
+
+      const openOutOfLivesModal = () => openModal(
+        "💔 Te has quedado sin vidas",
+        "No pasa nada: aprender con errores es la mejor forma de preparar el examen. Recupera tus <strong>5 vidas</strong> al instante y reintenta el código.",
+        '<button type="button" class="brun" id="btnRefill">❤️ Recuperar 5 vidas / Reiniciar intento</button><button type="button" class="bclr" id="btnCloseM" style="width:100%;">Cerrar</button>',
+        w => {
+          w.querySelector("#btnRefill").addEventListener("click", () => {
+            state.lives = MAX_LIVES; saveState();
+            session.wrongSlots = {}; session.okSlots = {}; session.feedback = null;
+            closeModal(); renderAll();
+          });
+          w.querySelector("#btnCloseM").addEventListener("click", closeModal);
+        }
+      );
+
+      const openResetModal = scope => {
+        const labels = {
+          base: "la pestaña <strong>Base: Pilas y Colas</strong> (28 retos)",
+          simulacro: "la pestaña <strong>Simulacro Real Profesor</strong> (20 retos)",
+          all: "<strong>TODO tu progreso global</strong> (aciertos, puntos, rachas y fallos)"
+        };
+        openModal(
+          "Confirmar reinicio",
+          `¿Seguro que quieres reiniciar ${labels[scope]}?`,
+          '<button type="button" class="bdanger" id="btnDoReset">Sí, reiniciar ahora</button><button type="button" class="bclr" id="btnNoReset" style="width:100%;">Cancelar</button>',
+          w => {
+            w.querySelector("#btnDoReset").addEventListener("click", () => {
+              if (scope === "all") {
+                const keep = state.font;
+                state = defaultState(); state.font = keep; state.tab = "progreso";
+              } else {
+                PUZZLES.filter(p => p.tab === scope).forEach(p => { delete state.solved[p.id]; delete state.fails[p.id]; });
+                DIFFS.forEach(d => delete state.decks[`${scope}:${d.key}`]);
+              }
+              saveState(); session.puzzleId = null; closeModal(); renderAll();
+            });
+            w.querySelector("#btnNoReset").addEventListener("click", closeModal);
+          }
+        );
+      };
+
+      /* =====================================================================
+         EVENTOS E INICIALIZACIÓN
+         ===================================================================== */
+      document.querySelectorAll(".fbtn").forEach(b => b.addEventListener("click", () => applyFont(b.dataset.fontSet)));
+      document.querySelectorAll(".tbtn").forEach(b => b.addEventListener("click", () => {
+        state.tab = b.dataset.tab; saveState(); renderAll(); window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+
+      $("livesBar").addEventListener("click", () => {
+        if (state.lives === 0) openOutOfLivesModal();
+        else openModal("❤️ Vidas de la partida", `Tienes <strong>${state.lives} de ${MAX_LIVES} vidas</strong>. Cada fallo al pulsar RUN resta 1 vida, pero las pistas 💡 son gratis.`, '<button type="button" class="brun" id="btnOkL">Seguir practicando</button>', w => w.querySelector("#btnOkL").addEventListener("click", closeModal));
+      });
+
+      $("diffGrid").addEventListener("click", e => {
+        const pill = e.target.closest(".dpill");
+        if (!pill) return;
+        state.diffByTab[state.tab] = pill.dataset.diff;
+        saveState(); loadCurrent(true);
+      });
+
+      $("btnPrevPuzzle").addEventListener("click", () => advanceDeck(-1));
+      $("btnNextPuzzle").addEventListener("click", () => advanceDeck(1));
+      $("btnHint").addEventListener("click", () => {
+        const p = currentPuzzle();
+        if (p && session.hintsUsed < p.hints.length) { session.hintsUsed++; renderGame(); }
+      });
+      $("btnClear").addEventListener("click", () => {
+        session.slots = session.slots.map(() => null);
+        session.wrongSlots = {}; session.okSlots = {}; session.feedback = null;
+        renderGame();
+      });
+      $("btnRun").addEventListener("click", checkCode);
+
+      $("slotsList").addEventListener("click", e => {
+        const mv = e.target.closest("[data-move-slot]");
+        if (mv && !mv.disabled) { moveSlot(Number(mv.dataset.moveSlot), Number(mv.dataset.dir)); return; }
+        const rm = e.target.closest("[data-remove-slot]");
+        if (rm) returnToBank(Number(rm.dataset.removeSlot));
+      });
+
+      $("bankList").addEventListener("click", e => {
+        const b = e.target.closest("[data-place-uid]");
+        if (b) placeFromBank(b.dataset.placeUid);
+      });
+
+      $("progressView").addEventListener("click", e => {
+        const j = e.target.closest("[data-jump-id]");
+        if (j) { jumpToPuzzle(j.dataset.jumpId); return; }
+        const r = e.target.closest("[data-reset]");
+        if (r) openResetModal(r.dataset.reset);
+      });
+
+      $("modalBackdrop").addEventListener("click", e => { if (e.target.id === "modalBackdrop") closeModal(); });
+
+      applyFont(state.font);
+      loadCurrent(true);
+    })();
+  </script>
+</body>
+</html>
+```
